@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/",
+    "/404",
+    "/dawn-chrome.json",
+    "/favicon.svg",
+    "/og.png"
+  ]
+}
