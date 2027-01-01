@@ -23,6 +23,7 @@
     "/og.png",
     "/robots.txt",
     "/site.css",
-    "/sitemap.xml"
+    "/sitemap.xml",
+    "/sw.js"
   ]
 }
