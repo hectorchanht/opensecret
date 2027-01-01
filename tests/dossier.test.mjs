@@ -375,6 +375,56 @@ test('fairies: people called changelings are named as people, with a pointer to 
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('ghosts: the shroud and the white sheet are dated apart, encounters stay claims, and who was first stays open', () => {
+  const { body, cites } = lookup('ghosts.html');
+  for (const id of ['who-first', 'do-ghosts-exist']) assert.equal(kindOf('ghosts.html', id), 'open', id);
+  for (const id of ['veal', 'hammersmith', 'brown-lady', 'widowed']) assert.equal(kindOf('ghosts.html', id), 'claimed', id);
+  for (const id of ['samuel', 'romans', 'pranksters', 'map', 'hamlet', 'china', 'yulan']) assert.equal(kindOf('ghosts.html', id), 'lore', id);
+  // The shroud of the 1180s and the limits of that text: a walking body, and no colour.
+  assert.match(body('map'), /foul and ragged shroud[\s\S]*does not say that the cloth is white/);
+  assert.match(body('map'), /沒有說布是白色/);
+  assert.match(body('de-lisle'), /painted brown, not white/);
+  assert.match(body('de-lisle'), /褐色，並非白色/);
+  assert.match(body('scot'), /knave in a white sheete[\s\S]*earliest text we found/);
+  // The counter-example to "the sheet came to the stage in the 19th century".
+  assert.match(body('play-1599'), /The sheet was there much earlier[\s\S]*“foul”, not white/);
+  assert.match(body('pranksters'), /black palls and skull-masks/);
+  assert.match(body('who-first'), /We do not know/);
+  cites('map', /denugiscurialiummrjames/);
+  cites('scot', /gutenberg\.org\/ebooks\/60766/);
+  cites('play-1599', /archive\.org/);
+});
+
+// Hong Kong readers know other ghosts: the page keeps them apart, and gives Wang Chong the question Cruikshank claimed.
+test('ghosts: the Chinese ghosts wear red and armour, and Wang Chong asked first why ghosts are dressed', () => {
+  const { body, cites } = lookup('ghosts.html');
+  assert.match(body('china'), /keep them apart from European ghosts/);
+  assert.match(body('china'), /朱衣冠[\s\S]*夢伯有介而行/);
+  assert.match(body('naked'), /衣服無精神/);
+  assert.match(body('naked'), /Wang Chong had asked it in China in the 1st century/);
+  assert.match(body('yulan'), /we do not rule on it/);
+  cites('china', /墨子/);
+  cites('china', /左傳|春秋左氏傳/);
+  cites('naked', /論衡/);
+});
+
+test('ghosts: the dead man in white, the people the Klan attacked and the bereaved are treated as people', () => {
+  const { html, body, cites } = lookup('ghosts.html');
+  assert.match(body('millwood'), /no ghost and no trickster[\s\S]*a man walking home/);
+  assert.match(body('millwood'), /只是一個走路回家的人/);
+  assert.match(body('klan'), /That is wrong[\s\S]*I did not believe it[\s\S]*not of ghosts/);
+  assert.match(body('klan'), /並非事實[\s\S]*怕的卻不是鬼/);
+  assert.match(body('widowed'), /do not rule on it[\s\S]*far from alone[\s\S]*to a doctor[\s\S]*call your local emergency number/);
+  assert.match(body('widowed'), /不作判斷[\s\S]*絕不孤單[\s\S]*請教醫生[\s\S]*致電當地緊急電話/);
+  assert.match(body('do-ghosts-exist'), /do not rule on it/);
+  cites('klan', /splcenter\.org/);
+  cites('widowed', /pubmed/);
+  cites('widowed', /nhs\.uk/);
+  const text = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<[^>]+>/g, '');
+  assert.doesNotMatch(text, /superstiti|primitive|savage|ignoran|gullible|ridiculous|absurd|silly|credulous|negro|迷信|無知|愚昧|荒謬|可笑/i);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
