@@ -425,6 +425,50 @@ test('ghosts: the dead man in white, the people the Klan attacked and the bereav
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('yeti: the dark hair and the white hair are dated apart, sightings stay claims, and who was first stays open', () => {
+  const { body, cites } = lookup('yeti.html');
+  for (const id of ['who-first', 'do-yetis-exist']) assert.equal(kindOf('yeti.html', id), 'open', id);
+  for (const id of ['hodgson', 'tombazi', 'mingma', 'shennongjia']) assert.equal(kindOf('yeti.html', id), 'claimed', id);
+  for (const id of ['waddell', 'tale-1921', 'porters-1936', 'sherpa', 'dorje', 'china']) assert.equal(kindOf('yeti.html', id), 'lore', id);
+  assert.match(body('hodgson'), /covered with long dark hair, and had no tail[\s\S]*does not call it a yeti/);
+  assert.match(body('hodgson'), /沒有稱牠為 yeti/);
+  assert.match(body('sherpa'), /reddish-brown and black hair[\s\S]*below the snow line/);
+  // The nearest older text to a white yeti gives white skin and no hair colour.
+  assert.match(body('porters-1936'), /The skin is white\. The colour of the hair is not given/);
+  assert.match(body('porters-1936'), /白的是皮膚，毛是甚麼顏色則沒有說/);
+  // The counter-example to "the cartoon of 1961 turned it white", with the limits of the evidence.
+  assert.match(body('man-beast'), /We found an earlier one[\s\S]*pale yellow would look the same[\s\S]*not seen a record from the makers/);
+  assert.match(body('who-first'), /We do not know[\s\S]*we have not searched them/);
+  cites('hodgson', /journalofasiatic18asia/);
+  cites('sherpa', /2015\.149169/);
+  cites('porters-1936', /2015\.54880/);
+  cites('man-beast', /archive\.org\/details\/man-beast-1956/);
+});
+
+test('yeti: the DNA result covers nine samples and no more, and the Chinese wild man is kept apart', () => {
+  const { body, cites } = lookup('yeti.html');
+  assert.match(body('dna'), /Eight were from bears[\s\S]*from a dog[\s\S]*does not test every story/);
+  assert.match(body('dna'), /並未檢驗每則故事/);
+  assert.match(body('china'), /keep them apart from the yeti[\s\S]*黑身有毛/);
+  assert.match(body('shennongjia'), /not a yeti[\s\S]*nothing conclusive/);
+  cites('dna', /PMC5740279/);
+  cites('china', /山海經/);
+  cites('china', /本草綱目/);
+});
+
+test('yeti: Sherpas, the temple and the person whose finger was taken are treated with respect', () => {
+  const { html, body, cites } = lookup('yeti.html');
+  assert.match(body('dorje'), /living place of worship, and we do not rule/);
+  assert.match(body('scalp'), /no reason to call it a fake/);
+  assert.match(body('finger'), /He said that the lamas agreed\. Others say that he stole it[\s\S]*part of somebody’s body[\s\S]*no picture/);
+  assert.match(body('finger'), /他說喇嘛同意；亦有人說是偷走[\s\S]*某個人的遺骸/);
+  assert.match(body('bears'), /critically endangered/);
+  cites('finger', /traffickingculture\.org/);
+  const text = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<[^>]+>/g, '');
+  assert.doesNotMatch(text, /superstiti|primitive|savage|ignoran|gullible|ridiculous|absurd|silly|credulous|coolie|filthy|dirty|迷信|無知|愚昧|荒謬|可笑|野蠻|骯髒/i);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';

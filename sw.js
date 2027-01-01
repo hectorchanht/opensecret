@@ -22,6 +22,7 @@ self.DAWN_OFFLINE = [
   "/unicorns",
   "/vampires",
   "/werewolves",
+  "/yeti",
   "https://dawnstudio.app/lib/dawn-lang/v1/dawn-lang.js",
   "https://dawnstudio.app/lib/dawn-offline/v1/dawn-offline.js"
 ];
