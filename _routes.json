@@ -20,10 +20,12 @@
     "/og-dragon.png",
     "/og-goblins.png",
     "/og-mermaids.png",
+    "/og-vampires.png",
     "/og.png",
     "/robots.txt",
     "/site.css",
     "/sitemap.xml",
-    "/sw.js"
+    "/sw.js",
+    "/vampires"
   ]
 }

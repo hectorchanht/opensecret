@@ -149,6 +149,39 @@ test('mermaids: the boat people are named as people, with sources, and no insult
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('vampires: the 1898 exception is on the page, encounters stay claims, and who was first stays open', () => {
+  const claims = claimsOf(read('vampires.html'));
+  const body = (id) => claims.find((c) => c.id === id).body;
+  for (const id of ['who-first', 'do-vampires-exist']) assert.equal(kindOf('vampires.html', id), 'open', id);
+  for (const id of ['noon', 'kisilova', 'medvedja']) assert.equal(kindOf('vampires.html', id), 'claimed', id);
+  for (const id of ['cockcrow', 'jiangshi', 'carmilla', 'dracula']) assert.equal(kindOf('vampires.html', id), 'lore', id);
+  // The counter-example to "Nosferatu invented it", with its limit, and the older works we could not see.
+  assert.match(body('yand'), /1898[\s\S]*never a vampire/);
+  assert.match(body('yand'), /從未稱為吸血鬼/);
+  assert.match(body('who-first'), /could not read the play itself[\s\S]*is lost/);
+  assert.match(body('who-first'), /未能讀到劇本[\s\S]*失傳/);
+  assert.match(body('noon'), /from noon to midnight/);
+});
+
+// Sick and accused people were called vampires: the page says who they were, on medical and news sources.
+test('vampires: the accused are named as people, patients are not vampires, and no word mocks them', () => {
+  const html = read('vampires.html');
+  const claims = claimsOf(html);
+  const body = (id) => claims.find((c) => c.id === id).body;
+  const cites = (id, re) => assert.ok(claims.find((c) => c.id === id).sources.some((s) => re.test(s)), id);
+  assert.match(body('mercy-brown'), /she harmed nobody/);
+  assert.match(body('mercy-brown'), /從未害人/);
+  assert.match(body('porphyria'), /patients, not vampires[\s\S]*a doctor can help/);
+  assert.match(body('porphyria'), /是病人，不是吸血鬼[\s\S]*請看醫生/);
+  assert.match(body('jb55'), /not a certain one/);
+  cites('porphyria', /niddk\.nih\.gov/);
+  cites('jb55', /mdpi\.com/);
+  cites('malawi', /voanews\.com/);
+  const text = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<[^>]+>/g, '');
+  assert.doesNotMatch(text, /superstiti|primitive|savage|ignoran|gullible|ridiculous|hysteria|迷信|無知|愚昧|荒謬|可笑/i);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
