@@ -16,6 +16,7 @@ self.DAWN_OFFLINE = [
   "/kraken",
   "/lang.js",
   "/mermaids",
+  "/nessie",
   "/phoenix",
   "/site.css",
   "/site.webmanifest",

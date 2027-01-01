@@ -514,6 +514,50 @@ test('zombies: patients, Vodou and forced labour are treated with respect, and t
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('nessie: the neck is dated piece by piece, sightings stay claims, and who was first stays open', () => {
+  const { html, body, cites } = lookup('nessie.html');
+  for (const id of ['first-neck', 'does-nessie-exist']) assert.equal(kindOf('nessie.html', id), 'open', id);
+  for (const id of ['swan-neck', 'valhalla', 'stiell', 'spicer', 'cormorants']) assert.equal(kindOf('nessie.html', id), 'claimed', id);
+  for (const id of ['columba', 'water-horse', 'tianchi']) assert.equal(kindOf('nessie.html', id), 'lore', id);
+  assert.match(body('courier-may'), /its body resembling that of a whale[\s\S]*There is no neck in the report/);
+  assert.match(body('courier-may'), /身軀如鯨[\s\S]*報道沒有提及頸/);
+  assert.match(body('spicer'), /oldest printed report we found/);
+  // The counter-example to "the neck was born in 1933", with the limit that it was at sea.
+  assert.match(body('swan-neck'), /neck moving like that of a swan[\s\S]*known at sea/);
+  assert.match(body('kong'), /Nobody wrote down whether Spicer saw the film before his drive or after it/);
+  assert.match(body('surgeon'), /toy submarine[\s\S]*did not invent the long neck/);
+  assert.match(body('counted'), /Only about 20%/);
+  assert.match(body('stiell'), /We do not think that he lied[\s\S]*first written down/);
+  assert.match(body('first-neck'), /We did not search the Highland newspapers before 1933 ourselves/);
+  cites('courier-may', /inverness-courier\.co\.uk/);
+  cites('columba', /fordham\.edu/);
+  cites('swan-neck', /greatseaserpenth00oude/);
+  cites('surgeon', /pbs\.org/);
+});
+
+test('nessie: the Chinese lake dragon is kept apart, and the DNA study keeps its limit', () => {
+  const { body, cites } = lookup('nessie.html');
+  assert.match(body('tianchi'), /We keep it apart from Nessie[\s\S]*as others quote it, not in the book itself/);
+  assert.match(body('tianchi'), /長頸多鬚[\s\S]*並非原書/);
+  assert.match(body('dna'), /does not show a giant eel[\s\S]*something could have been missed/);
+  assert.match(body('dna'), /不證明有巨鰻[\s\S]*或有遺漏/);
+  cites('dna', /cordis\.europa\.eu/);
+});
+
+test('nessie: witnesses, a living belief and a dead man are treated with respect', () => {
+  const { html, body, cites } = lookup('nessie.html');
+  assert.match(body('laughed'), /Nobody has shown that he lied/);
+  assert.match(body('okanagan'), /living belief, and we do not rule on it[\s\S]*do not count him among the monsters/);
+  assert.match(body('okanagan'), /我們不作判斷，亦不把他列為怪物/);
+  assert.match(body('cobb'), /Nothing points to an animal/);
+  assert.match(body('police'), /It is not evidence of an animal/);
+  cites('okanagan', /learn\.syilx\.org/);
+  cites('police', /scottisharchivesforschools\.org/);
+  const text = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<p class="src">.*<\/p>/g, '').replace(/<[^>]+>/g, ''); // a cited book title is not our wording
+  assert.doesNotMatch(text, /superstiti|primitive|savage|ignoran|gullible|ridiculous|absurd|silly|credulous|hysteria|delusion|drunk|debunk|\bmyths?\b|迷信|無知|愚昧|荒謬|可笑|野蠻|幻覺|歇斯底里/i);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
