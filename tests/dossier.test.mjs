@@ -469,6 +469,51 @@ test('yeti: Sherpas, the temple and the person whose finger was taken are treate
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('zombies: the hunger is dated piece by piece, encounters stay claims, and who was first stays open', () => {
+  const { html, body, cites } = lookup('zombies.html');
+  for (const id of ['who-first', 'do-zombies-exist']) assert.equal(kindOf('zombies.html', id), 'open', id);
+  for (const id of ['cyrillia', 'cane-field', 'ennery', 'narcisse']) assert.equal(kindOf('zombies.html', id), 'claimed', id);
+  for (const id of ['ishtar', 'martinique', 'salt', 'wandering-soul', 'china-brains', 'jiangshi']) assert.equal(kindOf('zombies.html', id), 'lore', id);
+  // The counter-example to "the film of 1968 made zombies hungry", with the limit that this zombi is no corpse.
+  assert.match(body('martinique'), /will gobble thee up[\s\S]*this zombi is not a walking corpse/);
+  assert.match(body('martinique'), /這種 zombi 並非行屍/);
+  assert.match(body('salt'), /must never be permitted to taste salt or meat/);
+  assert.match(body('comic-1953'), /human flesh[\s\S]*Two limits[\s\S]*a living man in make-up/);
+  assert.match(body('comic-1953'), /化了妝的活人/);
+  assert.match(body('night'), /the word zombie is not in it[\s\S]*did not invent a corpse that eats/);
+  assert.match(body('who-first'), /We do not know[\s\S]*We searched only a little/);
+  assert.match(html.slice(html.indexOf('class="lede"'), html.indexOf('id="labels"')), /usually named as the start[\s\S]*1890/);
+  cites('martinique', /gutenberg\.org\/ebooks\/6381/);
+  cites('salt', /magicisland00seab/);
+  cites('word-1697', /lezombidugrandp/);
+  cites('night', /NightOfTheLivingDead/);
+});
+
+test('zombies: Chinese corpses are kept apart, and the brains of 1791 are not said to be eaten', () => {
+  const { body, cites } = lookup('zombies.html');
+  assert.match(body('china-brains'), /does not say that she ate them[\s\S]*not a zombie, and we found no link/);
+  assert.match(body('china-brains'), /腦破漿空而死[\s\S]*原文沒有說她吃腦/);
+  assert.match(body('jiangshi'), /we keep it apart from the zombie[\s\S]*食人小兒/);
+  cites('china-brains', /夜譚隨錄/);
+  cites('jiangshi', /gutenberg\.org\/ebooks\/25245/);
+});
+
+test('zombies: patients, Vodou and forced labour are treated with respect, and the poison stays disputed', () => {
+  const { html, body, cites } = lookup('zombies.html');
+  assert.match(body('patient'), /X-ray showed no old fracture[\s\S]*We do not show it\. She was a patient/);
+  assert.match(body('patient'), /她是病人/);
+  assert.match(body('vodou'), /living faith, and we do not rule on it/);
+  assert.match(body('vodou'), /不對其信仰作判斷/);
+  assert.match(body('lancet'), /two of them were not the relatives[\s\S]*not the paper itself/);
+  assert.match(body('narcisse'), /rests on his word and on the family/);
+  assert.match(body('h-stranger'), /the drug is disputed/);
+  cites('patient', /Mars-1945/);
+  cites('h-stranger', /pubmed\.ncbi\.nlm\.nih\.gov\/3775790/);
+  const text = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<[^>]+>/g, '');
+  assert.doesNotMatch(text, /superstiti|primitive|savage|ignoran|gullible|ridiculous|absurd|silly|credulous|hysteria|idiot|demented|lunatic|negro|迷信|無知|愚昧|荒謬|可笑|野蠻|白痴|瘋子|歇斯底里/i);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';

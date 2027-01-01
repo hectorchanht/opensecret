@@ -35,6 +35,7 @@
     "/og-vampires.png",
     "/og-werewolves.png",
     "/og-yeti.png",
+    "/og-zombies.png",
     "/og.png",
     "/phoenix",
     "/robots.txt",
@@ -45,6 +46,7 @@
     "/unicorns",
     "/vampires",
     "/werewolves",
-    "/yeti"
+    "/yeti",
+    "/zombies"
   ]
 }
