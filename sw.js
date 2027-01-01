@@ -11,6 +11,7 @@ self.DAWN_OFFLINE = [
   "/mermaids",
   "/site.css",
   "/vampires",
+  "/werewolves",
   "https://dawnstudio.app/lib/dawn-lang/v1/dawn-lang.js",
   "https://dawnstudio.app/lib/dawn-offline/v1/dawn-offline.js"
 ];

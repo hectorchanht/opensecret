@@ -182,6 +182,42 @@ test('vampires: the accused are named as people, patients are not vampires, and 
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('werewolves: the full moon of 1846 and the new moon of 1212 are on the page, encounters stay claims, and who was first stays open', () => {
+  const claims = claimsOf(read('werewolves.html'));
+  const body = (id) => claims.find((c) => c.id === id).body;
+  for (const id of ['who-first', 'do-werewolves-exist']) assert.equal(kindOf('werewolves.html', id), 'open', id);
+  for (const id of ['gervase', 'calcevayra', 'thiess', 'bray-road']) assert.equal(kindOf('werewolves.html', id), 'claimed', id);
+  for (const id of ['neuri', 'petronius', 'bisclavret', 'tigers']) assert.equal(kindOf('werewolves.html', id), 'lore', id);
+  // The counter-example to "Hollywood invented it", and the limits of the older texts.
+  assert.match(body('full-moon-1846'), /at each full moon/);
+  assert.match(body('full-moon-1846'), /每逢滿月/);
+  assert.match(body('gervase'), /does not say full moon/);
+  assert.match(body('gervase'), /沒有說滿月/);
+  assert.match(body('calcevayra'), /with the new moon/);
+  assert.match(body('petronius'), /does not say that the moon changes him/);
+  assert.match(body('film-1935'), /have not watched the film/);
+});
+
+// People were tortured as werewolves, and patients still carry the name: the page says who they were, and points to care.
+test('werewolves: the accused and the patients are named as people, with a pointer to care, and no word mocks them', () => {
+  const html = read('werewolves.html');
+  const claims = claimsOf(html);
+  const body = (id) => claims.find((c) => c.id === id).body;
+  const cites = (id, re) => assert.ok(claims.find((c) => c.id === id).sources.some((s) => re.test(s)), id);
+  assert.match(body('stumpp'), /under torture[\s\S]*no reliable proof/);
+  assert.match(body('stumpp'), /酷刑[\s\S]*並無可靠證據/);
+  assert.match(body('hypertrichosis'), /are people, not werewolves[\s\S]*a doctor can help/);
+  assert.match(body('hypertrichosis'), /是人，不是狼人[\s\S]*請看醫生/);
+  assert.match(body('h-illness'), /wash the wound[\s\S]*see a doctor at once/);
+  assert.match(body('h-illness'), /沖洗傷口[\s\S]*盡快求醫/);
+  cites('hypertrichosis', /dermnetnz\.org/);
+  cites('h-illness', /who\.int/);
+  cites('h-illness', /nhs\.uk/);
+  const text = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<[^>]+>/g, '');
+  assert.doesNotMatch(text, /superstiti|primitive|savage|ignoran|gullible|ridiculous|hysteria|imbecil|idiot|迷信|無知|愚昧|荒謬|可笑|白痴/i);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';

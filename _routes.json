@@ -21,11 +21,13 @@
     "/og-goblins.png",
     "/og-mermaids.png",
     "/og-vampires.png",
+    "/og-werewolves.png",
     "/og.png",
     "/robots.txt",
     "/site.css",
     "/sitemap.xml",
     "/sw.js",
-    "/vampires"
+    "/vampires",
+    "/werewolves"
   ]
 }
