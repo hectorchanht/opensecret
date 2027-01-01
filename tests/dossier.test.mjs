@@ -287,6 +287,51 @@ test('unicorns: the Inuit are named as people, the horn is no medicine, and no w
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('phoenix: the older tale has no fire, the ash and the first fire are dated, encounters stay claims, and who was first stays open', () => {
+  const { body, cites } = lookup('phoenix.html');
+  for (const id of ['who-first', 'does-phoenix-exist']) assert.equal(kindOf('phoenix.html', id), 'open', id);
+  for (const id of ['egypt-34', 'rome-47', 'han']) assert.equal(kindOf('phoenix.html', id), 'claimed', id);
+  for (const id of ['herodotus', 'benu', 'ovid-mela', 'fenghuang', 'clement']) assert.equal(kindOf('phoenix.html', id), 'lore', id);
+  assert.match(body('herodotus'), /There is no fire, and nobody is reborn[\s\S]*does not believe it/);
+  assert.match(body('herodotus'), /全文無火，亦無重生[\s\S]*明言不信/);
+  // The counter-examples: fire at the parent's funeral, and ash before any rebirth from fire.
+  assert.match(body('ovid-mela'), /Fire ends the funeral\. It does not start the life/);
+  assert.match(body('ash'), /ash is older than the famous fire story/);
+  assert.match(body('martial'), /earliest texts we found[\s\S]*probably older than they are/);
+  assert.match(body('martial'), /就我們所見[\s\S]*很可能比他們更早/);
+  assert.match(body('who-first'), /have not read the standard study/);
+  cites('herodotus', /Herodotus/);
+  cites('ash', /lucan6/);
+  cites('martial', /martial/);
+});
+
+// Hong Kong readers know the fenghuang: the page keeps it apart from the phoenix and says when the two stories met.
+test('phoenix: the fenghuang is another bird, its old link with fire is on the page, and the merger is dated', () => {
+  const { body, cites } = lookup('phoenix.html');
+  assert.match(body('fenghuang'), /the essence of fire[\s\S]*not its death/);
+  assert.match(body('fenghuang'), /鳳，火精[\s\S]*並未提及鳳凰之死/);
+  assert.match(body('guo'), /30 and 31 January 1920[\s\S]*not the first to join the names/);
+  assert.match(body('guo'), /按此鳥殆即中國所謂鳳凰[\s\S]*並非第一人/);
+  cites('fenghuang', /山海經/);
+  cites('han', /漢書/);
+});
+
+test('phoenix: burned people and Aboriginal witnesses are treated as people, with first aid, and no word mocks a believer', () => {
+  const { html, body, cites } = lookup('phoenix.html');
+  assert.match(body('burns'), /Nobody else should ask a burned person to be a phoenix/);
+  assert.match(body('burns'), /cool running water for 20 minutes[\s\S]*do not use ice[\s\S]*call your local emergency number/);
+  assert.match(body('burns'), /流動清水沖洗傷處 20 分鐘，切勿用冰[\s\S]*致電當地緊急電話/);
+  assert.match(body('firehawks'), /rests on witnesses[\s\S]*received none that they could use/);
+  assert.match(body('clement'), /do not rule on it/);
+  assert.match(body('job'), /nothing against the faith/);
+  cites('burns', /who\.int/);
+  cites('burns', /nhs\.uk/);
+  cites('firehawks', /10\.2993\/0278-0771-37\.4\.700/);
+  const text = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<[^>]+>/g, '');
+  assert.doesNotMatch(text, /superstiti|primitive|savage|ignoran|gullible|ridiculous|absurd|silly|aborigine\b|迷信|無知|愚昧|荒謬|可笑|土著/i);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
