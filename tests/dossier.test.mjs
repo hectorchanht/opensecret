@@ -218,6 +218,38 @@ test('werewolves: the accused and the patients are named as people, with a point
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('kraken: its older shapes and the limits of the squid are on the page, encounters stay claims, and who was first stays open', () => {
+  const { body } = lookup('kraken.html');
+  for (const id of ['who-first', 'does-kraken-exist']) assert.equal(kindOf('kraken.html', id), 'open', id);
+  for (const id of ['fishermen', 'alstahaug', 'fredrikstad', 'dens']) assert.equal(kindOf('kraken.html', id), 'claimed', id);
+  for (const id of ['hafgufa', 'crab-island', 'sciu-crak', 'egede']) assert.equal(kindOf('kraken.html', id), 'lore', id);
+  assert.match(body('bishop'), /round, flat, and full of arms[\s\S]*does not say squid/);
+  assert.match(body('bishop'), /沒有說是魷魚/);
+  // The word "kraken" of about 1250 is the translator's, and the one of 1735 is a later reading.
+  assert.match(body('hafgufa'), /The Norse text does not have it/);
+  assert.match(body('hafgufa'), /原文則沒有/);
+  assert.match(body('linnaeus'), /The word kraken is not there/);
+  assert.match(body('linnaeus'), /沒有克拉肯一字/);
+  assert.match(body('squid-1851'), /earliest text we found/);
+  assert.match(body('h-squid'), /long and narrow/);
+  assert.match(body('does-kraken-exist'), /not what the fishermen described/);
+  assert.match(body('does-kraken-exist'), /並非漁民描述之物/);
+});
+
+// Sailors died in a hurricane and a book blamed octopuses: the page says what killed them, and the squid is no villain.
+test('kraken: the dead of 1782 are given back their storm, the animal is not a monster, and no word mocks a witness', () => {
+  const { html, body, cites } = lookup('kraken.html');
+  assert.match(body('warships'), /It was also wrong[\s\S]*hurricane[\s\S]*They were real people/);
+  assert.match(body('warships'), /猜錯了[\s\S]*颶風[\s\S]*他們是真實的人/);
+  assert.match(body('real-animal'), /is an animal, not a villain/);
+  cites('photo-2004', /PMC1559985/);
+  cites('real-squid', /PMC4304853/);
+  cites('linnaeus', /archive\.org/);
+  const text = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<[^>]+>/g, '');
+  assert.doesNotMatch(text, /superstiti|primitive|savage|ignoran|gullible|ridiculous|absurd|silly|hysteria|迷信|無知|愚昧|荒謬|可笑/i);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';

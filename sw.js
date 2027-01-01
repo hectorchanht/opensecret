@@ -7,6 +7,7 @@ self.DAWN_OFFLINE = [
   "/favicon.svg",
   "/goblins",
   "/",
+  "/kraken",
   "/lang.js",
   "/mermaids",
   "/site.css",
