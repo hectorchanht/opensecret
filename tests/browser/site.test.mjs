@@ -43,7 +43,7 @@ const lang = (page) => page.evaluate(() => document.documentElement.lang);
 const shown = (page, l) => page.locator(`main [data-${l}]:visible`).count();
 
 describe('site', { concurrency: 4 }, () => {
-  for (const path of ['/', '/dragon']) {
+  for (const path of ['/', '/dragon', '/angels']) {
     test(`${path} shows one language at a time and fits a 320 px phone in both`, async (t) => {
       const page = await visit(t, path);
       for (const [on, off] of [['en', 'zh'], ['zh', 'en']]) {
@@ -65,11 +65,11 @@ describe('site', { concurrency: 4 }, () => {
     assert.match(await page.title(), /龍檔案/);
   });
 
-  test('home leads to the dossier and keeps the language', async (t) => {
+  for (const name of ['dragon', 'angels']) test(`home leads to ${name} and keeps the language`, async (t) => {
     const page = await visit(t, '/');
     await page.click('#langToggle');
-    await page.click('#dossiers a');
-    await page.waitForURL(/\/dragon/);
+    await page.click(`#dossiers a[href="/${name}"]`);
+    await page.waitForURL(new RegExp(`/${name}`));
     await page.locator('h1 [data-zh]').waitFor();
     assert.ok(await page.locator('.claim').count() > 10);
   });

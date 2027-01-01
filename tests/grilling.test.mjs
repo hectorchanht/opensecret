@@ -38,7 +38,7 @@ test('every dossier anchor the record names is on the page', () => {
 test('the intake is closed: the pages say so and no page has a way to submit', () => {
   const home = read('index.html');
   assert.match(home.slice(home.indexOf('class="status"')), /Sighting reports are not open yet/);
-  for (const f of ['index.html', 'dragon.html']) assert.doesNotMatch(read(f), /<(form|input|textarea)\b/, f);
+  for (const f of JSON.parse(read('dawn-chrome.json')).pages) assert.doesNotMatch(read(f), /<(form|input|textarea)\b/, f);
 });
 
 test('the dossier says a report alone is not proof, in both languages', () => {

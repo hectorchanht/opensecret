@@ -44,7 +44,7 @@ function click(b, { cta, href } = {}) {
 }
 
 test('every page loads both scripts and has the language button once', () => {
-  for (const page of ['index.html', 'dragon.html']) {
+  for (const page of JSON.parse(read('dawn-chrome.json')).pages) {
     const html = read(page);
     assert.match(html, /<script src="\/lang\.js"><\/script>/, page);
     assert.match(html, /<script src="\/analytics\.js"><\/script>/, page);

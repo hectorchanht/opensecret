@@ -5,48 +5,78 @@ import fs from 'node:fs';
 
 const read = (p) => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const HOST = 'https://opensecret.dawnstudio.app';
-const page = read('dragon.html');
-const claims = [...page.matchAll(/<article class="claim" id="([^"]+)">([\s\S]*?)<\/article>/g)].map(([, id, body]) => ({
+const PAGES = JSON.parse(read('dawn-chrome.json')).pages; // a new page is covered as soon as it has the shared header
+const DOSSIERS = PAGES.filter((p) => p !== 'index.html');
+const claimsOf = (page) => [...page.matchAll(/<article class="claim" id="([^"]+)">([\s\S]*?)<\/article>/g)].map(([, id, body]) => ({
   id, body,
   kinds: [...body.matchAll(/class="label" data-kind="([^"]+)"/g)].map((m) => m[1]),
   sources: [...body.matchAll(/<a href="(https:\/\/[^"]+)"/g)].map((m) => m[1]),
 }));
 const WORDS = { lore: ['Lore', '傳說'], claimed: ['Claimed sighting', '聲稱目擊'], verified: ['Verified', '已核實'], hypothesis: ['Hypothesis', '假說'], open: ['Open question', '未解'] };
 
-test('every claim carries exactly one known label, and every kind is used', () => {
-  assert.equal(claims.length, page.match(/<article/g).length);
-  for (const c of claims) {
-    assert.equal(c.kinds.length, 1, c.id);
-    assert.ok(WORDS[c.kinds[0]], `${c.id}: ${c.kinds[0]}`);
-  }
-  assert.deepEqual([...new Set(claims.map((c) => c.kinds[0]))].sort(), Object.keys(WORDS).sort());
-  assert.equal(new Set(claims.map((c) => c.id)).size, claims.length, 'ids are unique, so links to a claim work');
-});
+for (const file of DOSSIERS) {
+  const page = read(file);
+  const claims = claimsOf(page);
 
-test('the words on a label match its kind, in both languages', () => {
-  const labels = [...page.matchAll(/data-kind="([^"]+)"><span data-en>([^<]+)<\/span><span data-zh>([^<]+)</g)];
-  assert.equal(labels.length, claims.length + Object.keys(WORDS).length, 'one per claim and one per line of the key');
-  for (const [, kind, en, zh] of labels) assert.deepEqual([en, zh], WORDS[kind]);
-});
+  test(`${file}: every claim carries exactly one known label, and every kind is used`, () => {
+    assert.equal(claims.length, page.match(/<article/g).length);
+    for (const c of claims) {
+      assert.equal(c.kinds.length, 1, c.id);
+      assert.ok(WORDS[c.kinds[0]], `${c.id}: ${c.kinds[0]}`);
+    }
+    assert.deepEqual([...new Set(claims.map((c) => c.kinds[0]))].sort(), Object.keys(WORDS).sort());
+    assert.equal(new Set(claims.map((c) => c.id)).size, claims.length, 'ids are unique, so links to a claim work');
+  });
 
-test('lore, claimed and verified items all name a source', () => {
-  for (const c of claims) if (['lore', 'claimed', 'verified'].includes(c.kinds[0])) assert.ok(c.sources.length, c.id);
-});
+  test(`${file}: the words on a label match its kind, in both languages`, () => {
+    const labels = [...page.matchAll(/data-kind="([^"]+)"><span data-en>([^<]+)<\/span><span data-zh>([^<]+)</g)];
+    assert.equal(labels.length, claims.length + Object.keys(WORDS).length, 'one per claim and one per line of the key');
+    for (const [, kind, en, zh] of labels) assert.deepEqual([en, zh], WORDS[kind]);
+  });
 
-test('every hypothesis says what speaks against it, in both languages', () => {
-  for (const c of claims.filter((x) => x.kinds[0] === 'hypothesis')) {
-    assert.match(c.body, /<b>Against:<\/b>/, c.id);
-    assert.match(c.body, /<b>反對：<\/b>/, c.id);
-  }
-});
+  test(`${file}: lore, claimed and verified items all name a source`, () => {
+    for (const c of claims) if (['lore', 'claimed', 'verified'].includes(c.kinds[0])) assert.ok(c.sources.length, c.id);
+  });
+
+  test(`${file}: every hypothesis says what speaks against it, in both languages`, () => {
+    for (const c of claims.filter((x) => x.kinds[0] === 'hypothesis')) {
+      assert.match(c.body, /<b>Against:<\/b>/, c.id);
+      assert.match(c.body, /<b>反對：<\/b>/, c.id);
+    }
+  });
+}
+
+const kindOf = (file, id) => claimsOf(read(file)).find((c) => c.id === id)?.kinds[0];
 
 test('the sky animal is a hypothesis and the missing photograph is open', () => {
-  const kind = (id) => claims.find((c) => c.id === id)?.kinds[0];
-  assert.equal(kind('h-sky-animal'), 'hypothesis');
-  assert.equal(kind('no-photo'), 'open');
+  assert.equal(kindOf('dragon.html', 'h-sky-animal'), 'hypothesis');
+  assert.equal(kindOf('dragon.html', 'no-photo'), 'open');
 });
 
-for (const [file, path] of [['index.html', '/'], ['dragon.html', '/dragon']]) {
+test('angels: whether they exist stays open, and scripture is never filed as verified or as a hypothesis', () => {
+  assert.equal(kindOf('angels.html', 'do-angels-exist'), 'open');
+  for (const id of ['abraham', 'seraphim', 'ezekiel', 'quran']) assert.equal(kindOf('angels.html', id), 'lore', id);
+});
+
+// OpenBible's stance rules (its GRILLING.md, Q3a): describe and attribute, never rule on a belief, no contempt.
+test('angels: the page says it does not rule on belief, in both languages, and no word rules or mocks', () => {
+  const html = read('angels.html');
+  assert.match(html, /We do not rule on whether a belief is true/);
+  assert.match(html, /不判斷信仰的真假/);
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.doesNotMatch(main, /angels (do not|don.t|really|truly|actually|clearly) exist|no such thing|superstiti|debunk|delusion|hallucinat|ridiculous|absurd|laughable|gullible|primitive|silly|\bmyths?\b/i);
+  assert.doesNotMatch(main, /天使(並|根本|其實)?不存在|天使(確實|真的|的確)存在|迷信|幻覺|荒謬|可笑|無知|愚昧|幼稚|神話/);
+});
+
+test('every link to a claim lands on one, within a page and between pages', () => {
+  for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
+    const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
+    assert.ok(read(target).includes(`id="${id}"`), `${file}: ${path ?? ''}#${id}`);
+  }
+});
+
+for (const file of PAGES) {
+  const path = file === 'index.html' ? '/' : '/' + file.replace('.html', '');
   const html = read(file);
   const attr = (re) => html.match(re)?.[1];
 
@@ -68,13 +98,13 @@ for (const [file, path] of [['index.html', '/'], ['dragon.html', '/dragon']]) {
   });
 }
 
-test('the home page status names the published dossier and links to it', () => {
+test('the home page status names every published dossier and links to it', () => {
   const html = read('index.html');
   const status = html.slice(html.indexOf('class="status"'));
-  assert.match(status, /href="\/dragon"/);
+  for (const f of DOSSIERS) assert.ok(status.includes(`href="/${f.replace('.html', '')}"`), f);
   assert.doesNotMatch(html, /in preparation|準備中/);
 });
 
 test('no page says there are no trackers while it loads analytics', () => {
-  for (const f of ['index.html', 'dragon.html']) assert.doesNotMatch(read(f), /No trackers|零追蹤/);
+  for (const f of PAGES) assert.doesNotMatch(read(f), /No trackers|零追蹤/);
 });
