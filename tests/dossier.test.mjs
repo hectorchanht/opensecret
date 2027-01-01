@@ -68,6 +68,36 @@ test('angels: the page says it does not rule on belief, in both languages, and n
   assert.doesNotMatch(main, /天使(並|根本|其實)?不存在|天使(確實|真的|的確)存在|迷信|幻覺|荒謬|可笑|無知|愚昧|幼稚|神話/);
 });
 
+test('demons: whether they exist stays open, teachings are lore, and encounters stay claims', () => {
+  assert.equal(kindOf('demons.html', 'do-demons-exist'), 'open');
+  for (const id of ['gospels', 'jinn', 'mara']) assert.equal(kindOf('demons.html', id), 'lore', id);
+  for (const id of ['socrates', 'antony', 'teresa', 'devon']) assert.equal(kindOf('demons.html', id), 'claimed', id);
+});
+
+test('demons: the page does not rule on belief, mock, frighten or teach a ritual', () => {
+  const html = read('demons.html');
+  assert.match(html, /We do not rule on whether a belief is true/);
+  assert.match(html, /不判斷信仰的真假/);
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.doesNotMatch(main, /demons (do not|don.t|really|truly|actually|clearly) exist|no such thing|superstiti|debunk|delusion|hallucinat|ridiculous|absurd|laughable|gullible|primitive|silly|\bmyths?\b/i);
+  assert.doesNotMatch(main, /魔鬼(並|根本|其實)?不存在|魔鬼(確實|真的|的確)存在|迷信|幻覺|荒謬|可笑|無知|愚昧|幼稚|神話/);
+  assert.doesNotMatch(main, /terrif|horrif|blood|nightmare|beware|\bsummon|\binvoke|incantation|\bchant|recite|\bspells?\b|how to (perform|cast|drive|expel)/i);
+  assert.doesNotMatch(main, /恐怖|駭人|血腥|噩夢|召喚|咒語|唸咒|施法|作法/);
+});
+
+test('demons: illness and harm rest on medical and human-rights sources, and the page points to a doctor', () => {
+  const html = read('demons.html');
+  const claims = claimsOf(html);
+  const cites = (id, re) => assert.ok(claims.find((c) => c.id === id).sources.some((s) => re.test(s)), id);
+  cites('epilepsy', /who\.int/);
+  cites('sleep', /nhs\.uk/);
+  cites('diagnosis', /icd-11/);
+  cites('harm', /digitallibrary\.un\.org/);
+  const care = html.slice(html.indexOf('id="care"'), html.indexOf('id="explanations"'));
+  for (const re of [/see a doctor/, /請看醫生/, /should not replace it/, /不應取代治療/, /emergency number/, /緊急電話/]) assert.match(care, re);
+  assert.ok(html.indexOf('href="#care"') < html.indexOf('<article'), 'the pointer to care comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
