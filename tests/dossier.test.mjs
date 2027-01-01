@@ -46,6 +46,12 @@ for (const file of DOSSIERS) {
   });
 }
 
+/** One page's claims by id: the text of a claim, and a check that it cites a source. */
+const lookup = (file) => {
+  const html = read(file);
+  const claim = (id) => claimsOf(html).find((c) => c.id === id);
+  return { html, body: (id) => claim(id).body, cites: (id, re) => assert.ok(claim(id).sources.some((s) => re.test(s)), id) };
+};
 const kindOf = (file, id) => claimsOf(read(file)).find((c) => c.id === id)?.kinds[0];
 
 test('the sky animal is a hypothesis and the missing photograph is open', () => {
@@ -165,10 +171,7 @@ test('vampires: the 1898 exception is on the page, encounters stay claims, and w
 
 // Sick and accused people were called vampires: the page says who they were, on medical and news sources.
 test('vampires: the accused are named as people, patients are not vampires, and no word mocks them', () => {
-  const html = read('vampires.html');
-  const claims = claimsOf(html);
-  const body = (id) => claims.find((c) => c.id === id).body;
-  const cites = (id, re) => assert.ok(claims.find((c) => c.id === id).sources.some((s) => re.test(s)), id);
+  const { html, body, cites } = lookup('vampires.html');
   assert.match(body('mercy-brown'), /she harmed nobody/);
   assert.match(body('mercy-brown'), /從未害人/);
   assert.match(body('porphyria'), /patients, not vampires[\s\S]*a doctor can help/);
@@ -200,10 +203,7 @@ test('werewolves: the full moon of 1846 and the new moon of 1212 are on the page
 
 // People were tortured as werewolves, and patients still carry the name: the page says who they were, and points to care.
 test('werewolves: the accused and the patients are named as people, with a pointer to care, and no word mocks them', () => {
-  const html = read('werewolves.html');
-  const claims = claimsOf(html);
-  const body = (id) => claims.find((c) => c.id === id).body;
-  const cites = (id, re) => assert.ok(claims.find((c) => c.id === id).sources.some((s) => re.test(s)), id);
+  const { html, body, cites } = lookup('werewolves.html');
   assert.match(body('stumpp'), /under torture[\s\S]*no reliable proof/);
   assert.match(body('stumpp'), /酷刑[\s\S]*並無可靠證據/);
   assert.match(body('hypertrichosis'), /are people, not werewolves[\s\S]*a doctor can help/);
