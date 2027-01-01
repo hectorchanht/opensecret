@@ -332,6 +332,49 @@ test('phoenix: burned people and Aboriginal witnesses are treated as people, wit
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('fairies: the first wings are dated to 1714 and belong to sylphs, encounters stay claims, and who was first stays open', () => {
+  const { body, cites } = lookup('fairies.html');
+  for (const id of ['who-first', 'do-fairies-exist']) assert.equal(kindOf('fairies.html', id), 'open', id);
+  for (const id of ['seers', 'blake-funeral', 'sligo', 'census']) assert.equal(kindOf('fairies.html', id), 'claimed', id);
+  for (const id of ['portunes', 'shakespeare', 'kirk-lore', 'sylphs', 'yuren']) assert.equal(kindOf('fairies.html', id), 'lore', id);
+  assert.match(body('shakespeare'), /never says that a fairy has a pair of its own/);
+  // The counter-example to "Stothard, 1798", with its limit, and the wrong year that many pages repeat.
+  assert.match(body('plates-1714'), /two small patterned wings[\s\S]*do not prove that anyone then drew a village fairy with wings/);
+  assert.match(body('plates-1714'), /不能證明當時已有人把鄉間的仙子畫成有翼/);
+  assert.match(body('sylphs'), /still missing from that version/);
+  assert.match(body('sylphs'), /翅膀屬於 1714 年的增訂本/);
+  assert.match(body('stothard'), /was not the first with wings/);
+  assert.match(body('sligo'), /That is light, not a pair of wings/);
+  assert.match(body('census'), /only a rough count[\s\S]*not a sample of everyone/);
+  cites('plates-1714', /archive\.org\/details\/.*_1714$/);
+  cites('sylphs', /gutenberg\.org\/ebooks\/9800/);
+  cites('cottingley', /scienceandmediamuseum/);
+});
+
+// The Chinese word for fairy borrows 仙: the page keeps the winged immortals apart, and quotes the writer who doubted the pictures.
+test('fairies: the Chinese immortals are another being, and their wings are older than Pope', () => {
+  const { body, cites } = lookup('fairies.html');
+  assert.match(body('yuren'), /are not fairies/);
+  assert.match(body('yuren'), /中國的仙人不是英國的仙子/);
+  assert.match(body('yuren'), /此虛圖也/);
+  cites('yuren', /論衡/);
+  cites('yuren', /楚辭/);
+});
+
+test('fairies: people called changelings are named as people, with a pointer to help, and no word mocks a believer', () => {
+  const { html, body, cites } = lookup('fairies.html');
+  assert.match(body('bridget-cleary'), /no fairy and no witch[\s\S]*you are not to blame[\s\S]*call your local emergency number/);
+  assert.match(body('bridget-cleary'), /一位需要照顧的病人[\s\S]*錯不在你[\s\S]*致電當地緊急電話/);
+  assert.match(body('children'), /They were their parents’ own children[\s\S]*talk to a doctor or nurse/);
+  assert.match(body('children'), /他們就是父母的親生孩子[\s\S]*請向醫生或護士查詢/);
+  assert.match(body('do-fairies-exist'), /do not rule on it/);
+  cites('bridget-cleary', /nhs\.uk/);
+  cites('children', /pitt\.edu/);
+  const text = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<[^>]+>/g, '');
+  assert.doesNotMatch(text, /superstiti|primitive|savage|ignoran|gullible|ridiculous|absurd|silly|handicapped|retard|imbecil|迷信|無知|愚昧|荒謬|可笑|弱智|白痴/i);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
