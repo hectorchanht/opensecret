@@ -250,6 +250,43 @@ test('kraken: the dead of 1782 are given back their storm, the animal is not a m
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('unicorns: the white body is old, the plain white horse is not, encounters stay claims, and who drew it first stays open', () => {
+  const { body, cites } = lookup('unicorns.html');
+  for (const id of ['who-first', 'do-unicorns-exist']) assert.equal(kindOf('unicorns.html', id), 'open', id);
+  for (const id of ['polo', 'varthema', 'lobo']) assert.equal(kindOf('unicorns.html', id), 'claimed', id);
+  for (const id of ['ctesias', 'pliny', 'bo', 'qilin', 'maiden']) assert.equal(kindOf('unicorns.html', id), 'lore', id);
+  // The counter-examples to "the white horse is modern": Ctesias and the Shanhaijing.
+  assert.match(body('ctesias'), /bodies are white, their heads dark red[\s\S]*The white horse is not/);
+  assert.match(body('ctesias'), /但那不是白馬/);
+  assert.match(body('bo'), /狀如馬而白身黑尾，一角/);
+  assert.match(body('bo'), /Neither is a Western unicorn/);
+  assert.match(body('tapestry'), /beard under the chin[\s\S]*split/);
+  assert.match(body('tapestry'), /下巴有鬍[\s\S]*分成兩瓣/);
+  assert.match(body('lobo'), /It is brown, not white/);
+  assert.match(body('who-first'), /We did not find a dated work/);
+  cites('ctesias', /livius\.org/);
+  cites('bo', /山海經/);
+  cites('tapestry', /metmuseum\.org/);
+});
+
+// The horn was a trade: the page names the people taken from Greenland, points the poisoned to help, and rules on no faith.
+test('unicorns: the Inuit are named as people, the horn is no medicine, and no word mocks a believer', () => {
+  const { html, body, cites } = lookup('unicorns.html');
+  assert.match(body('greenlanders'), /Gabelou, Gunelle and Sigjo[\s\S]*Jhiob[\s\S]*They were people, not curiosities/);
+  assert.match(body('greenlanders'), /他們是人，不是珍玩/);
+  assert.match(body('medicine'), /call your local emergency number/);
+  assert.match(body('medicine'), /致電當地緊急電話/);
+  assert.match(body('bible'), /nothing against the faith/);
+  assert.match(body('bible'), /與讀者的信仰無關/);
+  assert.match(body('maiden'), /do not rule on it/);
+  cites('greenlanders', /journal18\.org/);
+  cites('narwhal', /fisheries\.noaa\.gov/);
+  cites('rhino', /rhinos\.org/);
+  const text = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<[^>]+>/g, '');
+  assert.doesNotMatch(text, /superstiti|primitive|savage|eskimo|ignoran|gullible|ridiculous|absurd|silly|迷信|無知|愚昧|荒謬|可笑|愛斯基摩/i);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
