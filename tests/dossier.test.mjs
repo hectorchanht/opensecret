@@ -98,6 +98,33 @@ test('demons: illness and harm rest on medical and human-rights sources, and the
   assert.ok(html.indexOf('href="#care"') < html.indexOf('<article'), 'the pointer to care comes before the first item');
 });
 
+test('goblins: who first painted one green stays open, encounters stay claims, and no page text says a witness saw green', () => {
+  const kind = (id) => kindOf('goblins.html', id);
+  for (const id of ['first-green', 'borrowed']) assert.equal(kind(id), 'open', id);
+  for (const id of ['hudemuhlen', 'bodfari', 'kelly']) assert.equal(kind(id), 'claimed', id);
+  for (const id of ['h-games', 'h-comics', 'h-otherworld', 'h-clothes']) assert.equal(kind(id), 'hypothesis', id);
+  const kelly = claimsOf(read('goblins.html')).find((c) => c.id === 'kelly').body;
+  assert.match(kelly, /silvery/);
+  assert.match(kelly, /銀色/);
+});
+
+// The ticket's rule: describe the hostile imagery with good sources, never repeat it.
+test('goblins: the harm to Jewish people is named and sourced, and no image, feature list or slur repeats it', () => {
+  const html = read('goblins.html');
+  const claims = claimsOf(html);
+  const cites = (id, re) => assert.ok(claims.find((c) => c.id === id).sources.some((s) => re.test(s)), id);
+  cites('hostile-face', /ushmm\.org/);
+  cites('knockers', /jhse\.org/);
+  assert.match(claims.find((c) => c.id === 'hostile-face').body, /It was an invention, not a likeness/);
+  assert.match(claims.find((c) => c.id === 'knockers').body, /no evidence/);
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.doesNotMatch(main, /<(img|picture|svg|video)\b/);
+  const section = main.slice(main.indexOf('id="real-people"'), main.indexOf('id="explanations"'));
+  assert.ok(section.length > 1000);
+  assert.doesNotMatch(section, /\bnoses?\b|hook|\bbeards?\b|greed|\bgold\b|Christ-?killer|crucifi|鼻|鬍|貪/i);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
