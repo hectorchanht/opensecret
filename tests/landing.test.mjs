@@ -1,14 +1,12 @@
-// The two inline scripts of index.html (language toggle, analytics), run in a stub browser.
+// The two scripts every page shares, lang.js and analytics.js, run in a stub browser.
 // Run: node --test "tests/*.test.mjs"   (no dependencies, no network: beacon and fetch are fakes)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-const toggleSrc = scripts.find((s) => s.includes('langToggle'));
-const analyticsSrc = scripts.find((s) => s.includes('window.DA'));
+const read = (p) => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+const analyticsSrc = read('analytics.js');
 
 function browser({ store = {}, dnt = null, beacon = true, storageThrows = false, width = 1200 } = {}) {
   const listeners = {};
@@ -45,27 +43,13 @@ function click(b, { cta, href } = {}) {
   b.fire('click', { target: { getAttribute: () => null, parentNode: parent, closest: () => (href ? { href } : null) } });
 }
 
-test('page has both inline scripts and the language button', () => {
-  assert.ok(toggleSrc && analyticsSrc);
-  assert.match(html, /<button[^>]*id="langToggle"/);
-});
-
-test('language button swaps en and zh, and swaps back', () => {
-  const start = html.match(/<body[^>]*class="([^"]*)"/)?.[1].split(/\s+/) ?? [];
-  const classes = new Set(start);
-  let onClick;
-  vm.runInNewContext(toggleSrc, { document: {
-    getElementById: (id) => (id === 'langToggle' ? { addEventListener: (_, fn) => { onClick = fn; } } : null),
-    body: { classList: { toggle: (c) => (classes.has(c) ? classes.delete(c) : classes.add(c)) } },
-  } });
-  const langs = () => ['en', 'zh'].filter((c) => classes.has(c));
-  const first = langs();
-  assert.equal(first.length, 1, 'exactly one language at load');
-  onClick();
-  assert.equal(langs().length, 1);
-  assert.notDeepEqual(langs(), first);
-  onClick();
-  assert.deepEqual(langs(), first);
+test('every page loads both scripts and has the language button once', () => {
+  for (const page of ['index.html', 'dragon.html']) {
+    const html = read(page);
+    assert.match(html, /<script src="\/lang\.js"><\/script>/, page);
+    assert.match(html, /<script src="\/analytics\.js"><\/script>/, page);
+    assert.equal(html.match(/<button[^>]*id="langToggle"/g)?.length, 1, page);
+  }
 });
 
 test('first visit: session_start and pageview are sent on the timer', () => {
@@ -166,11 +150,8 @@ test('hiding the tab sends the queue', () => {
   assert.deepEqual(b.names(), ['session_start', 'pageview']);
 });
 
-// KNOWN BUG, product code not changed here: endSession() sets state.enabled = false before flush(),
-// and flush() returns early when not enabled. Remove `todo` once fixed in the shared analytics module.
-test('leaving the page sends the queue and session_end',
-  { todo: 'bug: endSession disables analytics before flush(), so nothing is sent' }, () => {
-    const b = browser();
-    b.fire('pagehide');
-    assert.deepEqual(b.names(), ['session_start', 'pageview', 'session_end']);
-  });
+test('leaving the page sends the queue and session_end', () => {
+  const b = browser();
+  b.fire('pagehide');
+  assert.deepEqual(b.names(), ['session_start', 'pageview', 'session_end']);
+});

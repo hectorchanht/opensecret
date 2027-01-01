@@ -6,8 +6,15 @@
   "exclude": [
     "/",
     "/404",
+    "/analytics.js",
     "/dawn-chrome.json",
+    "/dragon",
     "/favicon.svg",
-    "/og.png"
+    "/lang.js",
+    "/og-dragon.png",
+    "/og.png",
+    "/robots.txt",
+    "/site.css",
+    "/sitemap.xml"
   ]
 }

@@ -1,0 +1,20 @@
+# Unit and browser tests on every push and pull request.
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Unit tests
+        run: node --test tests/*.test.mjs && python3 -B -m unittest discover -s tests
+      - name: analytics.js carries the current shared module
+        run: git clone -q --depth 1 https://github.com/hectorchanht/dawn-analytics "$RUNNER_TEMP/da" && node "$RUNNER_TEMP/da/scripts/check-inline.mjs" analytics.js
+      - name: Browser tests
+        run: npm ci --prefix tests/browser && npm test --prefix tests/browser

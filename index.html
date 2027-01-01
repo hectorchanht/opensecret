@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OpenSecret — Dawn Studio</title>
+<title data-en="OpenSecret — Dawn Studio" data-zh="OpenSecret — Dawn Studio">OpenSecret — Dawn Studio</title>
 <meta name="description" content="Forbidden knowledge is no longer forbidden.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:title" content="OpenSecret — Forbidden knowledge is no longer forbidden.">
@@ -17,31 +17,8 @@
 <meta name="twitter:description" content="Angels, demons, goblins, dragons — the real thing. Everyone wants to know secrets. We will open the secret.">
 <meta name="twitter:image" content="https://opensecret.dawnstudio.app/og.png">
 <meta name="theme-color" content="#0d0d12"><script data-dawn-theme="@dawn-studio/theme 0.3.0">try{var k="dawn-theme";var t=(localStorage.getItem(k));if(["dark","light"].indexOf(t)<0){t="dark";}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=({"dark":"dark","light":"light"}[t]||"light");var m=document.querySelector("meta[name=\"theme-color\"]");if(m){var col=({"dark":"#0d0d12","light":"#f6f1e6"}[t]||{"dark":"#0d0d12","light":"#f6f1e6"}["dark"]);if(col)m.setAttribute("content",col);}var fav=({}[t]);if(fav){var l=document.querySelector("link[rel=\"icon\"]");if(l)l.setAttribute("href",fav);}}catch(e){}(()=>{var S=(e,t,r)=>()=>{if(r)throw r[0];try{return e&&(t=e(e=0)),t}catch(o){throw r=[o],o}};var T=(e,t)=>()=>{try{return t||e((t={exports:{}}).exports,t),t.exports}catch(r){throw t=0,r}};function h(e={}){let t=p,r=e.themes&&e.themes.length>0?e.themes:t.themes;return{storageKey:e.storageKey??t.storageKey,attribute:e.attribute??t.attribute,themes:r,defaultTheme:e.defaultTheme&&r.includes(e.defaultTheme)?e.defaultTheme:r[0]??t.defaultTheme,followSystem:e.followSystem??t.followSystem,colors:e.colors??t.colors,favicon:e.favicon??t.favicon,colorSchemes:e.colorSchemes??t.colorSchemes,themeColorSelector:e.themeColorSelector??t.themeColorSelector,faviconSelector:e.faviconSelector??t.faviconSelector,root:e.root??t.root,systemMap:{...t.systemMap,...e.systemMap},darkNamePattern:e.darkNamePattern??t.darkNamePattern,storage:e.storage??t.storage,onChange:e.onChange}}function u(e){let t=e.root;return typeof t=="function"?t():t??document.documentElement}function v(e){return e.storage??window.localStorage}function R(e,t=n,r){let o=t.length>0?t:n,s=r??o[0]??c;return e!=null&&o.includes(e)?e:s}function f(e,t=n){let r=Array.isArray(t)?t:t.themes??n,o=r.length>0?r:n;return o[(o.indexOf(e)+1)%o.length]}function O(e,t){let r=t.colorSchemes[e];return r||(t.darkNamePattern.lastIndex=0,t.darkNamePattern.test(e)?"dark":"light")}function g(e={}){let t=h(e);if(typeof document>"u")return t.defaultTheme;let r=null;try{r=u(t)}catch{}return R(r?.getAttribute(t.attribute),t.themes,t.defaultTheme)}function d(e,t={}){let r=h(t);try{let o=u(r);o&&(o.setAttribute(r.attribute,e),o.style.colorScheme=O(e,r));let s=r.colors[e]??r.colors[r.defaultTheme];s&&document.querySelector(r.themeColorSelector)?.setAttribute("content",s);let a=r.favicon?.[e];a&&document.querySelector(r.faviconSelector)?.setAttribute("href",a),v(r).setItem(r.storageKey,e);try{r.onChange?.(e)}catch{}}catch{}}var i,m,n,c,E,p,y=S(()=>{"use strict";i="dark",m="light",n=[i,m],c=i,E=Object.freeze({darkQuery:"(prefers-color-scheme: dark)",lightQuery:"(prefers-color-scheme: light)"}),p=Object.freeze({storageKey:"dawn-theme",attribute:"data-theme",themes:n,defaultTheme:c,followSystem:!1,colors:Object.freeze({dark:"#000000",light:"#ffffff"}),favicon:null,colorSchemes:Object.freeze({}),themeColorSelector:'meta[name="theme-color"]',faviconSelector:'link[rel="icon"]',root:null,systemMap:Object.freeze({dark:i,light:m}),darkNamePattern:/dark|oled|night|black/i,storage:null})});var k=T(()=>{y();var l={colors:{"dark":"#0d0d12","light":"#f6f1e6"}};document.addEventListener("click",e=>{e.target.closest&&e.target.closest("[data-theme-toggle]")&&d(f(g(l),l),l)})});k();})();</script>
-<style>:root{--accent:#b78bff}
-*{box-sizing:border-box}html,body{margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang TC','Microsoft JhengHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
-:root{--bg:#0d0d12;--surface:#17171f;--text:#f5f3ee;--muted:#b9b4a8;--border:#2c2c38}
-:root{--accent-text:var(--accent);--ink-violet:#b78bff}
-[data-theme="light"]{--bg:#f6f1e6;--surface:#efe8da;--text:#120f0b;--muted:#5f574a;--border:#ddd3c1;--accent-text:#7a4dbb;--ink-violet:#7a4dbb}
-.btn-theme{display:inline-grid;vertical-align:middle;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:inherit;cursor:pointer}
-.btn-theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.btn-theme:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-.btn-theme .moon,[data-theme="light"] .btn-theme .sun{display:none}
-[data-theme="light"] .btn-theme .moon{display:block}
-.wrap{max-width:880px;margin:0 auto;padding:0 20px;width:100%;min-width:0}
-.btn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:14px;flex:0 0 auto}
-.hero{padding:64px 0 40px;text-align:left}
-.badge{display:inline-block;max-width:100%;border:1px solid var(--accent);color:var(--accent-text);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;overflow-wrap:anywhere}
-h1{font-size:clamp(38px,9vw,72px);line-height:1.05;margin:20px 0 10px;overflow-wrap:anywhere}
-.tagline{font-size:clamp(20px,5vw,30px);font-weight:700;color:var(--accent-text);margin:0 0 16px;overflow-wrap:anywhere}
-.hero p.lede{font-size:clamp(16px,4vw,20px);color:var(--muted);max-width:60ch;margin:0}
-section{padding:28px 0;border-top:1px solid var(--border)}
-h2{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-text);margin:0 0 12px}
-section p{margin:0 0 12px;max-width:68ch;overflow-wrap:anywhere}
-.status{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px}
-body.en [data-zh],body.zh [data-en]{display:none}body.en [data-en]{display:block}body.zh [data-zh]{display:block}
-span[data-en],span[data-zh]{display:none}body.en span[data-en]{display:inline}body.zh span[data-zh]{display:inline}
-</style>  <link rel="canonical" href="https://opensecret.dawnstudio.app/">
+<link rel="stylesheet" href="/site.css">  <link rel="canonical" href="https://opensecret.dawnstudio.app/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "OpenSecret", "url": "https://opensecret.dawnstudio.app/", "description": "Forbidden knowledge is no longer forbidden.", "inLanguage": ["en", "zh-Hant-HK"], "publisher": {"@type": "Organization", "name": "Dawn Studio", "url": "https://dawnstudio.app/"}}</script>
 <!--dawn-chrome:style-->
 <style data-dawn-chrome="style" data-v="1">
 header.dawn-header[data-dawn-chrome],footer.dawn-footer[data-dawn-chrome]{box-sizing:border-box;display:block;position:relative;width:100%;max-width:none;min-height:0;margin:0;padding:14px var(--dawn-pad,20px);background:var(--dawn-bg,transparent);color:inherit;font:inherit;border:0;flex:none}
@@ -79,252 +56,36 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
 </header>
 <!--/dawn-chrome:header-->
 <main class="wrap">
-<div class="hero"><span class="badge"><span data-en>Founding — initialized</span><span data-zh>創建中 — 已初始化</span></span>
+<div class="hero"><span class="badge"><span data-en>First dossier published</span><span data-zh>首份檔案已發表</span></span>
 <h1>OpenSecret</h1>
-<p class="tagline"><span data-en>Forbidden knowledge is no longer forbidden.</span><span data-zh>打開秘密：禁忌知識，從此唔再禁忌。</span></p>
-<p class="lede"><span data-en>Angels, demons, goblins, dragons — the real thing. Everyone wants to know secrets. We will open the secret.</span><span data-zh>天使、魔鬼、精靈、龍——真嘅嗰樣。人人都想知秘密。我哋會打開呢個秘密。</span></p></div>
-<section><h2><span data-en>What it is</span><span data-zh>呢個係咩</span></h2>
-<p data-en>OpenSecret opens the beings and phenomena every culture whispered about, with RealUFO discipline: frame-exact evidence standards, source-first, no mockery of witnesses, no credulity for clicks. The dragon dossier comes first — in the age of 100x zoom in every pocket, the absence of one clear dragon photograph is itself the central fact to explain. Every dossier is labelled: historical records, candidate explanations, hypotheses — hypothesis never wears fact's clothes.</p><p data-zh>OpenSecret 用 RealUFO 嘅證據紀律，打開每個文化都細聲講過嘅存在同現象：逐格證據標準、來源優先、唔嘲笑目擊者、唔為點擊而輕信。第一份檔案係龍——喺人人袋入面都有 100 倍變焦嘅年代，一張清晰龍相都冇，呢個「冇」本身就係要解釋嘅核心事實。每份檔案都有標籤：歷史記錄、候選解釋、假說——假說永遠唔會扮事實。</p><p data-en>Dawn doctrine: 見者知，知者行 — secrets published openly don't matter, because the one who DOES it wins.</p><p data-zh>天光宗法則：見者知，知者行——秘密公開咗都唔緊要，因為贏嘅係真正去做嗰個人。</p></section>
-<section><h2>END GOAL</h2><p data-en>The Big Bang of Dawn's viral starting: open the secret — dragons first, then angels, demons, goblins and the rest of the world's hidden bestiary and lore — honestly labelled, so the curiosity is the same as everywhere else, but the honesty is the moat.</p><p data-zh>Dawn 病毒式起點嘅 Big Bang：打開秘密——龍行先，跟住天使、魔鬼、精靈同世界隱藏生物圖鑑嘅其餘部分——全部誠實標籤；好奇心同其他地方一樣，但誠實就係護城河。</p></section>
+<p class="tagline"><span data-en>Forbidden knowledge is no longer forbidden.</span><span data-zh>打開秘密：禁忌知識，從此不再禁忌。</span></p>
+<p class="lede"><span data-en>Angels, demons, goblins, dragons — the real thing. Everyone wants to know secrets. We will open the secret.</span><span data-zh>天使、魔鬼、哥布林、龍，還其本來面目。人人都想知道秘密，我們就打開秘密。</span></p></div>
+<section id="dossiers"><h2><span data-en>Dossiers</span><span data-zh>檔案</span></h2>
+<p><a href="/dragon" data-cta="dragon-dossier"><span data-en>Why is there no clear photograph of a dragon?</span><span data-zh>為何沒有一張清晰的龍照片？</span></a></p>
+<p data-en>Dossier 1. What the old books say, who claimed to see one, what has been checked, and four possible explanations, each with its label and sources.</p><p data-zh>檔案一。古籍怎樣寫，誰說見過，哪些已查證，以及四種可能的解釋，逐項附標籤與來源。</p></section>
+<section><h2><span data-en>What it is</span><span data-zh>這是甚麼</span></h2>
+<p data-en>OpenSecret opens the beings and phenomena every culture whispered about, with RealUFO discipline: frame-exact evidence standards, source-first, no mockery of witnesses, no credulity for clicks. The dragon dossier comes first — in the age of 100x zoom in every pocket, the absence of one clear dragon photograph is itself the central fact to explain. Every dossier is labelled: historical records, candidate explanations, hypotheses — hypothesis never wears fact's clothes.</p><p data-zh>OpenSecret 以 RealUFO 的證據紀律，打開各文化都曾低聲談論的存在與現象：逐格證據標準，來源先行，不嘲笑目擊者，不為點擊而輕信。第一份檔案是龍。人人袋中都有 100 倍變焦的年代，卻沒有一張清晰的龍照片，這個「沒有」本身就是須解釋的核心事實。每份檔案都有標籤：歷史記錄、候選解釋、假說。假說絕不扮作事實。</p><p data-en>Dawn doctrine: 見者知，知者行 — secrets published openly don't matter, because the one who DOES it wins.</p><p data-zh>天光宗法則：見者知，知者行。秘密公開了也無妨，因為勝出的是真正去做的人。</p></section>
+<section><h2>END GOAL</h2><p data-en>The Big Bang of Dawn's viral starting: open the secret — dragons first, then angels, demons, goblins and the rest of the world's hidden bestiary and lore — honestly labelled, so the curiosity is the same as everywhere else, but the honesty is the moat.</p><p data-zh>Dawn 病毒式起點的 Big Bang：打開秘密。龍先行，然後是天使、魔鬼、哥布林，以及世界各地隱藏的生物圖鑑與傳說。全部誠實標籤：好奇心與別處相同，誠實就是護城河。</p></section>
 <section><h2><span data-en>Roadmap</span><span data-zh>路線圖</span></h2>
-<p data-en>Roadmap — founding brief in preparation</p><p data-zh>路線圖 — 立派文件準備中</p><p data-en>Recorded next step: Dragon dossier v1 (the launch dossier) → grilling (product name, division of labour with RealUFO, sighting-report intake). Sighting reports are collected under Dawn's Nothing Traceable rule: identifiers and metadata are stripped at intake, before storage.</p><p data-zh>已記錄嘅下一步：龍檔案 v1（首發檔案）→ grilling（產品名、與 RealUFO 嘅分工、目擊報告入口形態）。目擊報告按 Dawn「Nothing Traceable」規則收集：識別資料同 metadata 喺入口即剝除，儲存之前完成。</p></section>
+<ol class="steps">
+<li><span data-en>Dragon dossier v1, the launch dossier. Published 1 January 2027.</span><span data-zh>龍檔案 v1，即首發檔案。2027 年 1 月 1 日已發表。</span></li>
+<li><span data-en>Next: a grilling session to settle the product name, the division of labour with RealUFO, and how sighting reports come in.</span><span data-zh>下一步：以 grilling 敲定產品名稱、與 RealUFO 的分工，以及目擊報告的接收方式。</span></li>
+<li><span data-en>Then angels, demons, goblins and the rest, one dossier at a time.</span><span data-zh>之後是天使、魔鬼、哥布林及其他，逐份發表。</span></li>
+</ol>
+<p data-en>Sighting reports will be collected under Dawn's Nothing Traceable rule: identifiers and metadata are stripped at intake, before storage. Reports are not open yet.</p><p data-zh>目擊報告將按 Dawn 的「Nothing Traceable」規則收集：識別資料與 metadata 在接收時即移除，然後才儲存。現時尚未開放。</p></section>
 <section><div class="status"><h2><span data-en>Status</span><span data-zh>狀態</span></h2>
-<p data-en>Founding — initialized, first release in preparation</p><p data-zh>創建中 — 已初始化，第一版準備中</p></div></section>
+<p data-en>First dossier published: <a href="/dragon">Dragon dossier v1</a>, 1 January 2027. Sighting reports are not open yet.</p><p data-zh>首份檔案已發表：<a href="/dragon">龍檔案 v1</a>，2027 年 1 月 1 日。目擊報告尚未開放。</p></div></section>
 </main>
 <!--dawn-chrome:footer-->
 <footer class="dawn-footer" data-dawn-chrome="footer" style="--dawn-accent:var(--ink-violet);--dawn-max:840px">
   <div class="dawn-footer__inner">
-    <p class="dawn-footer__product"><strong>OpenSecret</strong> · <span data-en>A Dawn Studio founding project — one human + AI, building in public.</span><span data-zh>Dawn Studio 立派 project — 一個人 + AI，公開建造中。</span> · <span data-en>No trackers.</span><span data-zh>零追蹤器。</span></p>
+    <p class="dawn-footer__product"><strong>OpenSecret</strong> · <span data-en>A Dawn Studio founding project — one human + AI, building in public.</span><span data-zh>Dawn Studio 立派 project — 一個人 + AI，公開建造中。</span> · <span data-en>Anonymous analytics, no cookies.</span><span data-zh>匿名分析，不用 cookies。</span></p>
     <nav class="dawn-footer__fleet" aria-label="Dawn Studio"><a href="https://dawnstudio.app/">Dawn Studio</a><a href="https://dawnstudio.app/apps">Apps</a><a href="https://dawnstudio.app/games">Games</a><a href="https://dawnstudio.app/open">Open Series</a><a href="https://dawnstudio.app/blog">Blog</a><a href="https://dawnstudio.app/changelog">Changelog</a><a href="https://dawnstudio.app/privacy">Privacy</a></nav>
     <p class="dawn-footer__legal">© 2026 Dawn Studio · Built in the open by one human + AI</p>
   </div>
 </footer>
 <!--/dawn-chrome:footer-->
-<script>var b=document.getElementById('langToggle');b.addEventListener('click',function(){document.body.classList.toggle('zh');document.documentElement.lang=document.body.classList.toggle('en')?'en':'zh-Hant';});</script>
-<!-- Dawn Analytics (PostHog, anonymous, opt-out in footer/settings) -->
-<script>
-/* Dawn Game Analytics — shared fleet module (SINGLE SOURCE, do not fork per game).
- * Standard: ~/workspace/dawn-game-analytics-standard.md (v1)
- * Design: hand-rolled PostHog capture-API client. No autocapture, no session
- * recording, no person profiles, no cookies. Anonymous UUID only.
- * If PH_KEY is empty the module is a silent no-op (games must never break
- * because analytics is unconfigured or blocked).
- *
- * Usage per product (inline this file, then):
- *   DA.init({ game: 'nighthunt', version: 'nighthunt-v6-...' });
- *   DA.track('milestone', { milestone_id: 'first_kill' });
- * The `game` property is the fleet-wide PRODUCT SLUG carrier (historical name,
- * kept so games/apps/sites share one field — do not rename). Apps and sites
- * pass type: DA.init({ game: 'openmusic', type: 'app', version: '...' });
- * type is 'game' (default) | 'app' | 'site', emitted as `product_type`.
- * Settings opt-out toggle must call DA.setOptOut(true/false).
- */
-(function () {
-  'use strict';
-
-  /* ===== CONFIG — the ONLY lines that change per rollout ===== */
-  var PH_KEY = 'phc_Dn2EebGR8eVrLKfQwArtfwxE4cUKQq2NPhwMRph4LqUf'; // PostHog project API key (public client key, phc_...). Empty = inert. Filled 2026-11-30 (Default project 657661, US cloud).
-  var PH_HOST = 'https://us.i.posthog.com'; // Confirm region at key pickup: US cloud = us.i.posthog.com, EU cloud = eu.i.posthog.com.
-  /* ============================================================ */
-
-  var LS_ANON = 'dawn-anon-id';
-  var LS_OFF = 'dawn-analytics-off';
-  var LS_LAST = 'dawn-last-visit';
-
-  var state = {
-    inited: false,
-    enabled: false,
-    game: '',
-    type: 'game',
-    version: '',
-    sessionId: '',
-    startedAt: 0,
-    anonId: '',
-    isReturning: false,
-    queue: [],
-    timer: null
-  };
-
-  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
-  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
-  function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
-
-  function uuid() {
-    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-      var r = (Math.random() * 16) | 0, v = c === 'x' ? r : (r & 0x3) | 0x8;
-      return v.toString(16);
-    });
-  }
-
-  function optedOut() {
-    if (lsGet(LS_OFF) === '1') return true;
-    try { if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return true; } catch (e) {}
-    return false;
-  }
-
-  function platform() {
-    var w = window.innerWidth || 0;
-    if (w <= 640) return 'mobile';
-    if (w <= 1024) return 'tablet';
-    return 'desktop';
-  }
-
-  function bucket(sec) {
-    if (sec < 60) return '<60';
-    if (sec < 300) return '60-300';
-    if (sec < 900) return '300-900';
-    return '>900';
-  }
-
-  function baseProps() {
-    return {
-      game: state.game,
-      product_type: state.type,
-      game_version: state.version,
-      lang: (document.documentElement && document.documentElement.lang) || '',
-      session_id: state.sessionId,
-      is_returning: state.isReturning,
-      platform: platform(),
-      $lib: 'dawn-analytics',
-      $lib_version: '1.1.0'
-    };
-  }
-
-  function send(events) {
-    if (!events.length) return;
-    var payload = JSON.stringify({
-      api_key: PH_KEY,
-      batch: events.map(function (e) {
-        return {
-          event: e.event,
-          distinct_id: state.anonId,
-          properties: e.properties,
-          timestamp: e.timestamp
-        };
-      })
-    });
-    var url = PH_HOST + '/batch/';
-    try {
-      if (navigator.sendBeacon) {
-        var blob = new Blob([payload], { type: 'application/json' });
-        if (navigator.sendBeacon(url, blob)) return;
-      }
-    } catch (e) {}
-    try {
-      fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function () {});
-    } catch (e) {}
-  }
-
-  function flush() {
-    if (!state.enabled || !state.queue.length) return;
-    var evts = state.queue.slice();
-    state.queue.length = 0;
-    send(evts);
-  }
-
-  function track(event, props) {
-    if (!state.inited) return;
-    if (optedOut()) { state.enabled = false; return; }
-    if (!state.enabled) return;
-    var p = baseProps();
-    if (props) for (var k in props) if (Object.prototype.hasOwnProperty.call(props, k)) p[k] = props[k];
-    state.queue.push({ event: event, properties: p, timestamp: new Date().toISOString() });
-    if (state.queue.length >= 10) flush();
-  }
-
-  function init(opts) {
-    if (state.inited) return;
-    state.inited = true;
-    opts = opts || {};
-    state.game = opts.game || '';
-    state.type = opts.type || 'game';
-    state.version = opts.version || '';
-    if (!PH_KEY) return; // inert until key is configured
-    if (optedOut()) return;
-
-    var prev = lsGet(LS_ANON);
-    state.isReturning = !!prev;
-    state.anonId = prev || uuid();
-    if (!prev) lsSet(LS_ANON, state.anonId);
-
-    var last = parseInt(lsGet(LS_LAST) || '0', 10);
-    var now = Date.now();
-    lsSet(LS_LAST, String(now));
-
-    state.sessionId = uuid();
-    state.startedAt = now;
-    state.enabled = true;
-
-    track('session_start', {});
-    if (state.isReturning && last) {
-      var days = Math.floor((now - last) / 86400000);
-      track('return_visit', { days_since_last: days });
-    }
-
-    state.timer = setInterval(flush, 5000);
-
-    function endSession() {
-      if (!state.enabled) return;
-      state.enabled = false;
-      var dur = Math.round((Date.now() - state.startedAt) / 1000);
-      var p = baseProps();
-      p.duration_bucket = bucket(dur);
-      state.queue.push({ event: 'session_end', properties: p, timestamp: new Date().toISOString() });
-      flush();
-    }
-    window.addEventListener('pagehide', endSession);
-    document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'hidden') flush();
-    });
-  }
-
-  function setOptOut(off) {
-    if (off) {
-      track('analytics_optout', {}); // last event before shutdown, if enabled
-      flush();
-      state.enabled = false;
-      lsSet(LS_OFF, '1');
-      lsDel(LS_ANON);
-      if (state.timer) clearInterval(state.timer);
-    } else {
-      lsDel(LS_OFF);
-      // Takes effect next session start (init already ran); flag for games to re-init on reload.
-    }
-  }
-
-  window.DA = {
-    init: init,
-    track: track,
-    setOptOut: setOptOut,
-    flush: flush,
-    _state: state // exposed for probes/tests only
-  };
-})();
-
-/* Dawn Analytics — landing/site minimal set: pageview + cta_click + outbound */
-(function () {
-  if (!window.DA) return;
-  DA.init({ game: 'opensecret', type: 'site', version: 'analytics-v1' });
-  DA.track('pageview', { page: location.pathname });
-  document.addEventListener('click', function (ev) {
-    var el = ev.target;
-    while (el && el !== document) {
-      if (el.getAttribute && el.getAttribute('data-cta')) {
-        DA.track('cta_click', { cta_id: el.getAttribute('data-cta') });
-        break;
-      }
-      el = el.parentNode;
-    }
-    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
-    if (a) {
-      try {
-        var u = new URL(a.href, location.href);
-        if (u.host && u.host !== location.host) DA.track('outbound', { dest: u.host });
-      } catch (e) {}
-    }
-  }, true);
-})();
-</script>
-
+<script src="/lang.js"></script>
+<!-- Dawn Analytics: anonymous, no cookies, honours Do Not Track -->
+<script src="/analytics.js"></script>
 </body></html>
