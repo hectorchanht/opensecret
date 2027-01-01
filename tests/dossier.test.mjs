@@ -125,6 +125,30 @@ test('goblins: the harm to Jewish people is named and sourced, and no image, fea
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('mermaids: the early exception is on the page, encounters stay claims, and who changed the siren stays open', () => {
+  const claims = claimsOf(read('mermaids.html'));
+  const body = (id) => claims.find((c) => c.id === id).body;
+  for (const id of ['who-changed-her', 'do-mermaids-exist']) assert.equal(kindOf('mermaids.html', id), 'open', id);
+  for (const id of ['columbus', 'hudson', 'whitbourne']) assert.equal(kindOf('mermaids.html', id), 'claimed', id);
+  for (const id of ['derceto', 'jiaoren', 'mami-wata', 'loting-fish']) assert.equal(kindOf('mermaids.html', id), 'lore', id);
+  // The counter-example to "the tail is medieval", and the fact that we have not seen the object.
+  assert.match(body('bowl'), /3rd century BC[\s\S]*have not seen it/);
+  assert.match(body('bowl'), /公元前三世紀[\s\S]*未見原物/);
+  assert.match(body('mami-wata'), /do not rule on it/);
+});
+
+// The Lo Ting tale was told about real families: the page says they are people, and uses no old insult for them.
+test('mermaids: the boat people are named as people, with sources, and no insult or abuse is repeated', () => {
+  const html = read('mermaids.html');
+  const people = claimsOf(html).find((c) => c.id === 'boat-people');
+  assert.match(people.body, /They are people, and always were/);
+  assert.match(people.body, /他們是人，從來都是/);
+  assert.ok(claimsOf(html).find((c) => c.id === 'loting-people').sources.some((s) => /嶺表錄異/.test(s)));
+  const text = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<[^>]+>/g, '');
+  assert.doesNotMatch(text, /tanka|蜑|疍|蛋家|似人非人|獸形|savage|primitive|與之淫/i);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
