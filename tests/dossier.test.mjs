@@ -950,6 +950,45 @@ test('hydra: people who were called a Hydra are treated as people, in both langu
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('sphinx: the ancient riddle has no time of day, and the oldest "morning, noon and evening" is dated without overclaiming', () => {
+  const { html, body, cites } = lookup('sphinx.html');
+  for (const id of ['who-first', 'oldest-riddle', 'did-one-live']) assert.equal(kindOf('sphinx.html', id), 'open', id);
+  for (const id of ['thutmose', 'pliny', 'philostorgius']) assert.equal(kindOf('sphinx.html', id), 'claimed', id);
+  for (const id of ['hesiod', 'asclepiades', 'diodorus', 'two-sisters', 'french-devil', 'mafu']) assert.equal(kindOf('sphinx.html', id), 'lore', id);
+  for (const id of ['h-evening', 'h-spoken', 'h-name', 'h-pirate']) assert.equal(kindOf('sphinx.html', id), 'hypothesis', id);
+  assert.match(body('hesiod'), /does not say that she asks anything[\s\S]*沒有說她問過甚麼/);
+  assert.match(body('asclepiades'), /No time of day is named[\s\S]*沒有提及時辰/);
+  assert.match(body('diodorus'), /Neither says morning, noon or evening[\s\S]*都沒有說早晨、中午或黃昏/);
+  cites('asclepiades', /tlg0008/);
+  // The one ancient riddle that does have day and night is told, and kept apart.
+  assert.match(body('two-sisters'), /in a different riddle[\s\S]*屬另一則謎語/);
+  assert.match(body('despauterius'), /oldest text we found[\s\S]*mane quadrupes, meridie bipes, vespere tripes[\s\S]*1531 and 1537[\s\S]*rests on Wikipedia[\s\S]*not seen a printing from his lifetime/);
+  assert.match(body('despauterius'), /依據維基百科[\s\S]*未曾得見/);
+  cites('despauterius', /bub_gb_YV2bsd1iDKAC/);
+  assert.match(body('gautruche'), /Older English books may well have it/);
+  assert.match(body('french-devil'), /on four feet “like a bear”, then on three, then on two, then on three, and at last on four/);
+  assert.match(body('mafu'), /we keep them apart/);
+  assert.match(body('philostorgius'), /his own conclusion[\s\S]*他自己的推論/);
+  assert.match(body('mandrill'), /does not prove[\s\S]*不能證明/);
+  assert.match(body('who-first'), /We do not know[\s\S]*Our search was narrow[\s\S]*搜尋範圍有限/);
+  assert.match(html.slice(html.indexOf('class="lede"'), html.indexOf('id="labels"')), /<span data-en>Not in the ancient texts we read\.[\s\S]*only counts feet[\s\S]*oldest book we found[\s\S]*died in 1520[\s\S]*do not know who said it first[\s\S]*<span data-zh>在我們所讀的古代文本中，沒有。[\s\S]*只數腳[\s\S]*卒於 1520 年[\s\S]*我們不知道/);
+});
+
+test('sphinx: people who move in another way are treated as people, in both languages', () => {
+  const { html, body, cites } = lookup('sphinx.html');
+  assert.match(body('not-all-crawl'), /4\.3%[\s\S]*All of them are the answer to the riddle too[\s\S]*他們同樣是謎底/);
+  cites('not-all-crawl', /16817682/);
+  assert.match(body('hands-and-feet'), /That was wrong[\s\S]*They are people, not a riddle and not a proof\. We do not name the family/);
+  assert.match(body('hands-and-feet'), /這是錯的[\s\S]*他們是人，不是謎語/);
+  cites('hands-and-feet', /pone\.0101758/);
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.doesNotMatch(main, /<(img|picture|svg|video)\b/);
+  assert.doesNotMatch(main, /\bUlas\b/);
+  assert.doesNotMatch(main.replace(/<p class="src">.*<\/p>/g, ''), /superstiti|debunk|ridiculous|gullible|primitive|savage|cripple|retard|devolution|missing link/i);
+  assert.doesNotMatch(main, /迷信|荒謬|可笑|無知|愚昧|野蠻|殘廢|智障/);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
