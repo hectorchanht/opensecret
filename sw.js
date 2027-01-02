@@ -7,6 +7,7 @@ self.DAWN_OFFLINE = [
   "/dragon",
   "/fairies",
   "/favicon.svg",
+  "/genies",
   "/ghosts",
   "/goblins",
   "/icon-192.png",

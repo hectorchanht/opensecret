@@ -2,7 +2,7 @@
 
 **[繁體中文](README.md) | [English](README.en.md)**
 
-Dawn Studio founding project. Sixteen dossiers were published on 2027-01-01:
+Dawn Studio founding project. Seventeen dossiers were published on 2027-01-01 and 2027-01-02:
 
 - Dragon dossier v1: https://opensecret.dawnstudio.app/dragon
 - Angels dossier v1: https://opensecret.dawnstudio.app/angels
@@ -20,7 +20,8 @@ Dawn Studio founding project. Sixteen dossiers were published on 2027-01-01:
 - Zombies dossier v1: https://opensecret.dawnstudio.app/zombies
 - Nessie dossier v1: https://opensecret.dawnstudio.app/nessie
 - Leprechaun dossier v1: https://opensecret.dawnstudio.app/leprechauns
+- Genie dossier v1: https://opensecret.dawnstudio.app/genies
 
-Roadmap step 2, the grilling, is done: see [GRILLING.md](GRILLING.md). The product decisions in it (name, split with RealUFO, sighting reports) are OPEN and wait for the founder. Next: the seventeenth dossier; its subject is not chosen yet.
+Roadmap step 2, the grilling, is done: see [GRILLING.md](GRILLING.md). The product decisions in it (name, split with RealUFO, sighting reports) are OPEN and wait for the founder. Next: the eighteenth dossier; its subject is not chosen yet.
 
 Home: https://opensecret.dawnstudio.app/

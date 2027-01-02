@@ -606,6 +606,55 @@ test('leprechauns: the Irish, people with dwarfism and the neighbours in Crichto
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('genies: the count is dated page by page, sightings stay claims, and who was first stays open', () => {
+  const { html, body, cites } = lookup('genies.html');
+  for (const id of ['who-first', 'do-genies-exist']) assert.equal(kindOf('genies.html', id), 'open', id);
+  for (const id of ['cook', 'lawsuit']) assert.equal(kindOf('genies.html', id), 'claimed', id);
+  for (const id of ['quran', 'jars', 'she-devil', 'folet', 'fisherman', 'aladdin', 'gourd']) assert.equal(kindOf('genies.html', id), 'lore', id);
+  assert.match(body('fisherman'), /a promise that ran out[\s\S]*The fisherman gets no wish/);
+  assert.match(body('fisherman'), /漁夫沒有得到任何願望/);
+  assert.match(body('aladdin'), /Nobody counts[\s\S]*There is one refusal/);
+  assert.match(body('galland'), /every day three requests[\s\S]*Three a day is not three in all/);
+  assert.match(body('cairo'), /We have not read its Arabic/);
+  // The counter-example to "a film of 1940 made the rule".
+  assert.match(body('harpers'), /19 January 1861[\s\S]*They only give THREE WISHES[\s\S]*it is probably older than this page/);
+  assert.match(body('harpers'), /規矩很可能比這一頁更早/);
+  assert.match(body('bagdad'), /The pages above are older/);
+  assert.match(body('who-first'), /oldest plain statement that we found[\s\S]*did not search stage plays/);
+  cites('harpers', /sim_harpers-weekly_1861-01-19/);
+  cites('ring-boys', /withmyfriendstal00mattiala/);
+  cites('ring-limit', /colliers-the-national-weekly_1909-07-10/);
+  cites('she-devil', /researchesrespec00comp/);
+  cites('fisherman', /gutenberg\.org\/ebooks\/34206/);
+  assert.match(html.slice(html.indexOf('class="lede"'), html.indexOf('id="labels"')), /January 1861/);
+});
+
+test('genies: jinn belong to a living faith, which the page describes and never rules on, and the Chinese tale is kept apart', () => {
+  const { html, body, cites } = lookup('genies.html');
+  assert.match(html, /We do not rule on whether a belief is true/);
+  assert.match(html, /不判斷信仰的真假/);
+  assert.match(body('do-genies-exist'), /a matter of faith, and we do not rule on it/);
+  assert.match(body('gourd'), /we keep them apart/);
+  assert.match(body('gourd'), /分開處理/);
+  cites('quran', /quran\.com/);
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<p class="src">.*<\/p>/g, ''); // a cited title is not our wording
+  assert.doesNotMatch(main, /(jinn|genies) (do not|don.t|really|truly|actually|clearly) exist|no such thing|superstiti|debunk|delusion|hallucinat|ridiculous|absurd|laughable|gullible|credulous|primitive|savage|ignoran|silly|\bmyths?\b/i);
+  assert.doesNotMatch(main, /精靈(並|根本|其實)?不存在|精靈(確實|真的|的確)存在|迷信|幻覺|荒謬|可笑|無知|愚昧|幼稚|野蠻|神話/);
+  assert.doesNotMatch(main, /\bsummon|\binvoke|incantation|recite|\bspells?\b|召喚|咒語|施法/i);
+});
+
+test('genies: patients are sent to a doctor, and the people who were hurt or cheated are treated with respect', () => {
+  const { html, body, cites } = lookup('genies.html');
+  for (const re of [/please see a doctor/, /請看醫生/, /should not replace it/, /不應取代治療/]) assert.match(body('patients'), re);
+  cites('patients', /cambridge\.org/);
+  assert.match(body('harm'), /no basis in ordinary Muslim practice/);
+  assert.doesNotMatch(html.replace(/<p class="src">.*<\/p>/g, ''), /Metwally|Wilson|Laeek|Khan/);
+  assert.match(body('lamp-fraud'), /we do not laugh at him/);
+  assert.match(body('diyab'), /Hanna Diyab/);
+  assert.doesNotMatch(html.slice(html.indexOf('<main'), html.indexOf('</main>')), /<(img|picture|svg|video)\b/);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
