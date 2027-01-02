@@ -3,6 +3,7 @@ self.DAWN_OFFLINE = [
   "/analytics.js",
   "/angels",
   "/apple-touch-icon.png",
+  "/cyclops",
   "/demons",
   "/dragon",
   "/fairies",

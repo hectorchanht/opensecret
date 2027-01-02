@@ -781,6 +781,45 @@ test('golem: a living faith is respected, and the accusation is called false in 
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('cyclops: the elephant skull is dated to 1914, and no ancient text is claimed for it', () => {
+  const { html, body, cites } = lookup('cyclops.html');
+  for (const id of ['who-first', 'empedocles-source', 'which-first', 'did-one-live']) assert.equal(kindOf('cyclops.html', id), 'open', id);
+  for (const id of ['trapani', 'malta', 'sermon', 'columbus']) assert.equal(kindOf('cyclops.html', id), 'claimed', id);
+  for (const id of ['homer', 'hesiod', 'arimaspians', 'euripides', 'servius', 'tale', 'yimuguo']) assert.equal(kindOf('cyclops.html', id), 'lore', id);
+  assert.equal(kindOf('cyclops.html', 'h-elephant'), 'hypothesis');
+  assert.match(body('homer'), /never says outright that he has only one[\s\S]*does not name the land as Sicily/);
+  assert.match(body('homer'), /從未明言他只有一隻/);
+  assert.match(body('abel'), /in 1914[\s\S]*Elephas mnaidriensis/);
+  cites('abel', /archive\.org/);
+  // The witness: older than Abel, a hippopotamus at first, and without a text.
+  assert.match(body('empedocles'), /quotes no text[\s\S]*Abel did not write that[\s\S]*35 years earlier[\s\S]*1879[\s\S]*hippopotamus, not elephant/);
+  assert.match(body('empedocles'), /河馬骨，不是象骨/);
+  cites('empedocles', /wikisource\.org/);
+  assert.match(body('trapani'), /nobody mentions a single eye hole/);
+  assert.match(body('sermon'), /It is a forgery/);
+  assert.match(body('yimuguo'), /we keep them apart/);
+  assert.match(body('h-elephant'), /no ancient text that links a Cyclops with bones/);
+  assert.match(body('who-first'), /oldest we found[\s\S]*Our search was narrow/);
+  assert.match(body('who-first'), /搜尋範圍有限/);
+  assert.match(html.slice(html.indexOf('class="lede"'), html.indexOf('id="labels"')), /nobody has shown it[\s\S]*oldest text we found[\s\S]*1914/);
+});
+
+test('cyclops: families and the Kalinago are treated as people, in both languages and without pictures', () => {
+  const { html, body, cites } = lookup('cyclops.html');
+  assert.match(body('babies'), /not a sign, a punishment or a monster\. It is a baby/);
+  assert.match(body('babies'), /更不是怪物，而是一個嬰兒/);
+  assert.match(body('babies'), /a doctor or a genetic counsellor/);
+  assert.match(body('babies'), /醫生或遺傳輔導員/);
+  cites('babies', /medlineplus\.gov/);
+  assert.match(body('kalinago'), /1547[\s\S]*still debated[\s\S]*still here/);
+  cites('kalinago', /cambridge\.org/);
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.doesNotMatch(main, /<(img|picture|svg|video)\b/);
+  assert.doesNotMatch(main.replace(/<p class="src">.*<\/p>/g, ''), /deform|freak|superstiti|debunk|ridiculous|gullible|primitive|savage/i);
+  assert.doesNotMatch(main, /畸胎|怪胎|迷信|荒謬|可笑|無知|愚昧|野蠻/);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
