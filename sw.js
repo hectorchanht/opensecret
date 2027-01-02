@@ -22,6 +22,7 @@ self.DAWN_OFFLINE = [
   "/phoenix",
   "/site.css",
   "/site.webmanifest",
+  "/trolls",
   "/unicorns",
   "/vampires",
   "/werewolves",

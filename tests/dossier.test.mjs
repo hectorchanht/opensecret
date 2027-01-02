@@ -655,6 +655,51 @@ test('genies: patients are sent to a doctor, and the people who were hurt or che
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('trolls: what the sun does is dated text by text, and the swap of endings is shown against its original', () => {
+  const { html, body, cites } = lookup('trolls.html');
+  for (const id of ['who-first', 'do-trolls-exist']) assert.equal(kindOf('trolls.html', id), 'open', id);
+  for (const id of ['asbjorn', 'sven']) assert.equal(kindOf('trolls.html', id), 'claimed', id);
+  for (const id of ['bragi', 'alviss', 'hrimgerd', 'bardardal', 'night-trolls', 'hestmannen', 'olaf', 'goats', 'waiting-stone']) assert.equal(kindOf('trolls.html', id), 'lore', id);
+  // The poems are quoted for what they say, not for what editors add.
+  assert.match(body('bragi'), /does not fear the sun; she eats it/);
+  assert.match(body('alviss'), /It does not say what happens to him[\s\S]*a dwarf, not a troll/);
+  assert.match(body('alviss'), /並無交代他的下場/);
+  assert.match(body('hrimgerd'), /1270s[\s\S]*these lines do not call her a troll/);
+  assert.match(body('bardardal'), /Grettir says that she leapt[\s\S]*in the likeness of a woman/);
+  assert.match(body('goats'), /never mentions the sun/);
+  assert.match(body('olaf'), /not daylight/);
+  // In the best-known Norwegian tales they burst; the stone in "East of the Sun" came in 1912.
+  assert.match(body('burst'), /sprakk[\s\S]*He does not say stone/);
+  assert.match(body('retold'), /There is no sunrise[\s\S]*1912[\s\S]*the whole pack of trolls turned to stone/);
+  assert.match(body('retold'), /全無日出/);
+  assert.match(body('h-merge'), /does not say why she changed it[\s\S]*does not prove a general drift/);
+  assert.match(body('who-first'), /oldest text we found[\s\S]*Several searches failed/);
+  cites('burst', /gutenberg\.org\/ebooks\/8933/);
+  cites('retold', /eastosunwestomoo00thor_0/);
+  cites('retold', /no\.wikisource\.org/);
+  cites('one-kind', /Islenzkarthjodso/);
+  cites('oxonian', /TheOxonianinIcel/);
+  assert.match(html.slice(html.indexOf('class="lede"'), html.indexOf('id="labels"')), /Not always[\s\S]*They burst/);
+});
+
+test('trolls: the condemned, the child and the farmhand are treated with respect, and the Chinese tale is kept apart', () => {
+  const { html, body, cites } = lookup('trolls.html');
+  assert.match(body('vardo'), /ninety-one people[\s\S]*Sámi[\s\S]*They were not trolls or witches/);
+  assert.match(body('vardo'), /不是山妖，也不是女巫/);
+  cites('vardo', /snl\.no/);
+  assert.match(body('changeling'), /nobody’s exchange[\s\S]*please see a doctor/);
+  assert.match(body('changeling'), /請看醫生/);
+  cites('changeling', /pitt\.edu/);
+  assert.match(body('sven'), /not a troll by name[\s\S]*is not confirmed[\s\S]*We do not laugh at him/);
+  assert.match(body('waiting-stone'), /we keep them apart/);
+  assert.match(body('waiting-stone'), /分開處理/);
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.doesNotMatch(main, /<(img|picture|svg|video)\b/);
+  assert.doesNotMatch(main.replace(/<p class="src">.*<\/p>/g, ''), /superstiti|debunk|delusion|hallucinat|ridiculous|gullible|primitive|savage|ignoran|deformed|\bLapp/i);
+  assert.doesNotMatch(main, /迷信|幻覺|荒謬|可笑|無知|愚昧|野蠻|畸形/);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
