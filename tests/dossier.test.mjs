@@ -820,6 +820,56 @@ test('cyclops: families and the Kalinago are treated as people, in both language
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('basilisk: the old books have a weasel, and each mirror is dated without overclaiming', () => {
+  const { html, body, cites } = lookup('basilisk.html');
+  for (const id of ['who-first', 'song-or-shield', 'warsaw-what', 'did-one-live']) assert.equal(kindOf('basilisk.html', id), 'open', id);
+  for (const id of ['pergamum', 'warsaw', 'england', 'vienna']) assert.equal(kindOf('basilisk.html', id), 'claimed', id);
+  for (const id of ['pliny', 'after-pliny', 'scripture', 'first-look', 'baopuzi']) assert.equal(kindOf('basilisk.html', id), 'lore', id);
+  assert.match(body('pliny'), /weasel[\s\S]*Pliny has no mirror/);
+  assert.match(body('pliny'), /沒有提到鏡子/);
+  cites('pliny', /penelope\.uchicago\.edu/);
+  // The oldest killing mirror is not yet a basilisk's.
+  assert.match(body('stone-book'), /middle of the 9th century[\s\S]*does not call them basilisks/);
+  assert.match(body('stone-book'), /並未稱為 basilisk/);
+  cites('stone-book', /archive\.org/);
+  assert.match(body('love-song'), /1190 and 1221[\s\S]*may be the oldest[\s\S]*no exact date/);
+  assert.match(body('love-song'), /沒有確切年份/);
+  assert.match(body('alexander'), /1218 to 1236/);
+  assert.match(body('glass'), /no reflection in this version/);
+  assert.match(body('baopuzi'), /it does not kill[\s\S]*we keep them apart/);
+  assert.match(body('h-cobra'), /does not explain the mirror/);
+  assert.match(body('who-first'), /We do not know[\s\S]*Our search was narrow/);
+  assert.match(body('who-first'), /搜尋範圍有限/);
+  assert.match(html.slice(html.indexOf('class="lede"'), html.indexOf('id="labels"')), /<span data-en>No\.[\s\S]*a weasel kills it[\s\S]*does not call them basilisks[\s\S]*oldest texts we found/);
+});
+
+test('basilisk: in the Warsaw report no mirror kills, and the legend of 1925 is told apart from it', () => {
+  const { body, cites } = lookup('basilisk.html');
+  assert.match(body('warsaw'), /never says that the mirrors killed it[\s\S]*1605[\s\S]*have not seen it/);
+  assert.match(body('warsaw'), /從未說牠死於鏡子/);
+  cites('warsaw', /unnaturalhistory01golduoft/);
+  assert.match(body('warsaw-1925'), /children come out alive[\s\S]*In the older account the children are dead/);
+  assert.match(body('warsaw-1925'), /孩童已死/);
+  cites('warsaw-1925', /pl\.wikisource\.org/);
+  assert.match(body('vienna'), /We have not found one/);
+});
+
+test('basilisk: the dead, women and Jews are treated as people, and the advice keeps a rescuer out', () => {
+  const { html, body, cites } = lookup('basilisk.html');
+  assert.match(body('cellar'), /do not go in\. Call the emergency number/);
+  assert.match(body('cellar'), /切勿入內，應立即致電緊急電話/);
+  cites('cellar', /cdc\.gov/);
+  assert.match(body('likened'), /It is false[\s\S]*slander on real people[\s\S]*do not repeat his words/);
+  assert.match(body('likened'), /此說並不屬實[\s\S]*誣衊/);
+  cites('likened', /who\.int/);
+  assert.match(body('scripture'), /we do not rule on it/);
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.doesNotMatch(main, /<(img|picture|svg|video)\b/);
+  assert.doesNotMatch(main.replace(/<p class="src">.*<\/p>/g, ''), /superstiti|debunk|ridiculous|gullible|primitive|savage|unclean/i);
+  assert.doesNotMatch(main, /迷信|荒謬|可笑|無知|愚昧|野蠻|不潔/);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';

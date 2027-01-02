@@ -2,7 +2,7 @@
 
 **[繁體中文](README.md) | [English](README.en.md)**
 
-Dawn Studio founding project. Twenty-one dossiers were published on 2027-01-01 and 2027-01-02:
+Dawn Studio founding project. Twenty-two dossiers were published on 2027-01-01 and 2027-01-02:
 
 - Dragon dossier v1: https://opensecret.dawnstudio.app/dragon
 - Angels dossier v1: https://opensecret.dawnstudio.app/angels
@@ -25,7 +25,8 @@ Dawn Studio founding project. Twenty-one dossiers were published on 2027-01-01 a
 - Medusa dossier v1: https://opensecret.dawnstudio.app/medusa
 - Golem dossier v1: https://opensecret.dawnstudio.app/golem
 - Cyclops dossier v1: https://opensecret.dawnstudio.app/cyclops
+- Basilisk dossier v1: https://opensecret.dawnstudio.app/basilisk
 
-Roadmap step 2, the grilling, is done: see [GRILLING.md](GRILLING.md). The product decisions in it (name, split with RealUFO, sighting reports) are OPEN and wait for the founder. Next: the twenty-second dossier; its subject is not chosen yet.
+Roadmap step 2, the grilling, is done: see [GRILLING.md](GRILLING.md). The product decisions in it (name, split with RealUFO, sighting reports) are OPEN and wait for the founder. Next: the twenty-third dossier; its subject is not chosen yet.
 
 Home: https://opensecret.dawnstudio.app/
