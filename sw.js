@@ -23,6 +23,7 @@ self.DAWN_OFFLINE = [
   "/medusa",
   "/mermaids",
   "/nessie",
+  "/pegasus",
   "/phoenix",
   "/site.css",
   "/site.webmanifest",

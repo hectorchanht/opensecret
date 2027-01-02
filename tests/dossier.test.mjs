@@ -870,6 +870,48 @@ test('basilisk: the dead, women and Jews are treated as people, and the advice k
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('pegasus: Bellerophon rides in the old books, and each text that mounts Perseus is dated without overclaiming', () => {
+  const { html, body, cites } = lookup('pegasus.html');
+  for (const id of ['who-first', 'ovid-meant', 'clay-which', 'did-one-live']) assert.equal(kindOf('pegasus.html', id), 'open', id);
+  for (const id of ['ethiopia', 'horse-ears', 'new-jersey']) assert.equal(kindOf('pegasus.html', id), 'claimed', id);
+  for (const id of ['hesiod', 'bellerophon', 'sandals', 'two-flyers', 'tianma']) assert.equal(kindOf('pegasus.html', id), 'lore', id);
+  assert.match(body('hesiod'), /does not wait for him[\s\S]*Bellerophon/);
+  assert.match(body('sandals'), /winged sandals[\s\S]*does not put Perseus on his back[\s\S]*no horse is there/);
+  assert.match(body('sandals'), /沒有讓柏修斯騎上去/);
+  cites('sandals', /ovid\.met4/);
+  // The two ancient witnesses against the short answer are told, each with its limit.
+  assert.match(body('clay-horse'), /The horse has no wings[\s\S]*have not seen the relief itself/);
+  assert.match(body('clay-horse'), /這匹馬沒有翅膀[\s\S]*未曾親見浮雕/);
+  assert.match(body('ovid-line'), /poets made up[\s\S]*only ancient text that Hannig accepted/);
+  assert.match(body('ovid-line'), /只此一行/);
+  cites('ovid-line', /ovid\.amor3/);
+  assert.match(body('one-name'), /875 and 1075[\s\S]*who is also Perseus/);
+  assert.match(body('bersuire'), /oldest text we found[\s\S]*printing of 1515[\s\S]*rests on Wikipedia/);
+  assert.match(body('bersuire'), /依據維基百科/);
+  assert.match(body('boccaccio'), /before her head is cut off/);
+  assert.match(body('tianma'), /we keep them apart/);
+  assert.match(body('who-first'), /We do not know[\s\S]*Our search was narrow/);
+  assert.match(body('who-first'), /搜尋範圍有限/);
+  assert.match(body('ovid-meant'), /leave the question open/);
+  assert.match(html.slice(html.indexOf('class="lede"'), html.indexOf('id="labels"')), /<span data-en>Mostly no\.[\s\S]*Bellerophon[\s\S]*one line of the Roman poet Ovid[\s\S]*horse without wings[\s\S]*<span data-zh>大致沒有。[\s\S]*貝勒羅豐[\s\S]*奧維德有一行詩[\s\S]*無翼的馬/);
+});
+
+test('pegasus: Andromeda and the peoples south of Egypt are treated as people, in both languages', () => {
+  const { html, body, cites } = lookup('pegasus.html');
+  assert.match(body('andromeda'), /dark with the colour of her homeland[\s\S]*That was prejudice, and it was wrong/);
+  assert.match(body('andromeda'), /那是偏見，而且是錯的/);
+  cites('andromeda', /ovid\.her15/);
+  cites('andromeda', /bbc\.com/);
+  assert.match(body('aethiopia'), /repeating hearsay\. Real people lived there[\s\S]*do not repeat what such books said/);
+  assert.match(body('aethiopia'), /真實的人[\s\S]*不予轉述/);
+  assert.match(body('new-jersey'), /faked some of the prints/);
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.doesNotMatch(main, /<(img|picture|svg|video)\b/);
+  assert.doesNotMatch(main.replace(/<p class="src">.*<\/p>/g, ''), /superstiti|debunk|ridiculous|gullible|primitive|savage|whitewash|noseless/i);
+  assert.doesNotMatch(main, /迷信|荒謬|可笑|無知|愚昧|野蠻|黑鬼/);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
