@@ -912,6 +912,44 @@ test('pegasus: Andromeda and the peoples south of Egypt are treated as people, i
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('hydra: each text keeps its own number of new heads, and the oldest "two" is dated without overclaiming', () => {
+  const { html, body, cites } = lookup('hydra.html');
+  for (const id of ['who-first', 'euripides-word', 'fire-on-vase', 'did-one-live']) assert.equal(kindOf('hydra.html', id), 'open', id);
+  for (const id of ['two-headed-snake', 'venice', 'hamburg']) assert.equal(kindOf('hydra.html', id), 'claimed', id);
+  for (const id of ['hesiod', 'library', 'hyginus', 'servius', 'xiangliu']) assert.equal(kindOf('hydra.html', id), 'lore', id);
+  for (const id of ['h-springs', 'h-fort', 'h-brood', 'h-east']) assert.equal(kindOf('hydra.html', id), 'hypothesis', id);
+  assert.match(body('hesiod'), /unpitying sword[\s\S]*no head that grows back, and no fire/);
+  assert.match(body('hesiod'), /沒有斷頭重生，也沒有火/);
+  assert.match(body('servius'), /one head was cut off, three grew[\s\S]*斬去一個頭，便長出三個/);
+  assert.match(body('euripides'), /power to grow again[\s\S]*does not say that two come for one/);
+  assert.match(body('euripides'), /沒有說斬一生二/);
+  assert.match(body('plato'), /Many, not two[\s\S]*不是「兩個」/);
+  assert.match(body('palaephatus'), /oldest text we found with the number two[\s\S]*date are uncertain[\s\S]*from Wikipedia[\s\S]*somebody said it before him/);
+  assert.match(body('palaephatus'), /依據維基百科/);
+  cites('palaephatus', /tlg1553/);
+  assert.match(body('trembley'), /seven new ones: one for each, not two/);
+  assert.match(body('trembley'), /斬一生一，不是生二/);
+  cites('trembley', /mmoirespourservi01trem/);
+  assert.match(body('comic-1965'), /Cut off a limb[\s\S]*rests on Wikipedia/);
+  assert.match(body('xiangliu'), /We keep them apart/);
+  assert.match(body('who-first'), /We do not know[\s\S]*Our search was narrow[\s\S]*搜尋範圍有限/);
+  assert.match(body('euripides-word'), /Wikipedia, which cites Ogden[\s\S]*We leave it open/);
+  assert.match(html.slice(html.indexOf('class="lede"'), html.indexOf('id="labels"')), /<span data-en>No, not always\.[\s\S]*no head grows back[\s\S]*“many”[\s\S]*has three[\s\S]*one head for one[\s\S]*<span data-zh>並非一向如此。[\s\S]*沒有一個頭重生[\s\S]*「許多」[\s\S]*三個[\s\S]*只長一頭/);
+});
+
+test('hydra: people who were called a Hydra are treated as people, in both languages', () => {
+  const { html, body, cites } = lookup('hydra.html');
+  assert.match(body('saramaka'), /They were not a monster\. They were men, women and children[\s\S]*live in Suriname today/);
+  assert.match(body('saramaka'), /他們不是怪物[\s\S]*今天仍居於蘇里南/);
+  cites('saramaka', /many-headed-hydra/);
+  assert.match(body('multitude'), /We do not use it that way[\s\S]*我們不這樣使用它/);
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.doesNotMatch(main, /<(img|picture|svg|video)\b/);
+  assert.doesNotMatch(main.replace(/<p class="src">.*<\/p>/g, ''), /superstiti|debunk|ridiculous|laughable|gullible|primitive|savage|runaway/i);
+  assert.doesNotMatch(main, /迷信|荒謬|可笑|無知|愚昧|野蠻|黑奴/);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
