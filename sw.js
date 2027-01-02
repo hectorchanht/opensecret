@@ -15,6 +15,7 @@ self.DAWN_OFFLINE = [
   "/",
   "/kraken",
   "/lang.js",
+  "/leprechauns",
   "/mermaids",
   "/nessie",
   "/phoenix",

@@ -558,6 +558,54 @@ test('nessie: witnesses, a living belief and a dead man are treated with respect
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('leprechauns: the coat is dated book by book, sightings stay claims, and who was first stays open', () => {
+  const { html, body, cites } = lookup('leprechauns.html');
+  for (const id of ['first-green', 'do-leprechauns-exist']) assert.equal(kindOf('leprechauns.html', id), 'open', id);
+  for (const id of ['molly', 'liverpool', 'carlingford', 'crichton']) assert.equal(kindOf('leprechauns.html', id), 'claimed', id);
+  for (const id of ['water', 'scarlet', 'wilde', 'hewen']) assert.equal(kindOf('leprechauns.html', id), 'lore', id);
+  assert.match(body('croker-1825'), /drab-coloured coat with big buttons[\s\S]*We found no green coat on him in this book/);
+  assert.match(body('grimm-1826'), /erbsenfarbigen Rock[\s\S]*That was not green[\s\S]*pale buff/);
+  assert.match(body('grimm-1826'), /豌豆色[\s\S]*並非綠色/);
+  assert.match(body('croker-1828'), /pea-green coat is adorned with large buttons[\s\S]*oldest green coat on a leprechaun that we found/);
+  // The counter-example to "red until the twentieth century", and the corrected date of the red coat.
+  assert.match(body('copies'), /green coat of antique cut[\s\S]*long before the greeting cards/);
+  assert.match(body('lover-1834'), /searched a scan of the 1831 book and did not find the word[\s\S]*printed in 1834/);
+  assert.match(body('first-green'), /cannot say that it was the first[\s\S]*did not search newspapers/);
+  assert.match(body('first-green'), /不能斷言是首次/);
+  cites('croker-1825', /fairylegendsand00crokgoog/);
+  cites('grimm-1826', /11257161bsb/);
+  cites('grimm-1826', /dwds\.de\/wb\/dwb/);
+  cites('croker-1828', /fairylegendstrad03crok/);
+  cites('lover-1834', /legendsandstori02lovegoog/);
+  assert.match(html.slice(html.indexOf('class="lede"'), html.indexOf('id="labels"')), /seems to have come from a translation/);
+});
+
+test('leprechauns: the translation slip is our own hypothesis, and the Chinese tale is kept apart', () => {
+  const { body, cites } = lookup('leprechauns.html');
+  assert.equal(kindOf('leprechauns.html', 'h-translation'), 'hypothesis');
+  assert.match(body('h-translation'), /may have chosen green on purpose[\s\S]*our own reading of the pages/);
+  assert.match(body('h-translation'), /是我們對照原頁所得/);
+  assert.match(body('hewen'), /we do not call the coins green[\s\S]*We keep them apart from the leprechaun/);
+  assert.match(body('hewen'), /不能逕稱綠衣[\s\S]*分開處理/);
+  cites('hewen', /太平廣記/);
+});
+
+test('leprechauns: the Irish, people with dwarfism and the neighbours in Crichton are treated with respect', () => {
+  const { html, body, cites } = lookup('leprechauns.html');
+  assert.match(body('caricature'), /do not show it: it is a slander, not a likeness/);
+  assert.match(body('dwarfism'), /is still not a costume/);
+  assert.match(body('dwarfism'), /並不是戲服/);
+  assert.match(body('neighbours'), /We repeat no jokes about them/);
+  assert.match(body('eu-law'), /The otter is there\. The leprechaun is not/);
+  cites('dwarfism', /blogs\.lse\.ac\.uk/);
+  cites('eu-law', /eur-lex\.europa\.eu/);
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.doesNotMatch(main, /<(img|picture|svg|video)\b/);
+  const text = main.replace(/<p class="src">.*<\/p>/g, '').replace(/<[^>]+>/g, ''); // a cited book title is not our wording
+  assert.doesNotMatch(text, /midget|crackhead|superstiti|primitive|savage|ignoran|gullible|ridiculous|absurd|silly|credulous|hysteria|delusion|drunk|debunk|\bmyths?\b|迷信|無知|愚昧|荒謬|可笑|野蠻|幻覺|歇斯底里|矮人/i);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
