@@ -741,6 +741,46 @@ test('medusa: survivors and patients are pointed to help, and no word blames or 
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('golem: the tale is dated text by text, and Prague enters late', () => {
+  const { html, body, cites } = lookup('golem.html');
+  for (const id of ['who-first', 'in-the-attic', 'did-he-make-it']) assert.equal(kindOf('golem.html', id), 'open', id);
+  for (const id of ['emden', 'landau', 'schneersohn', 'new']) assert.equal(kindOf('golem.html', id), 'claimed', id);
+  for (const id of ['psalm', 'rava', 'chelm', 'grimm', 'kohn', 'auerbach', 'yanshi']) assert.equal(kindOf('golem.html', id), 'lore', id);
+  assert.match(body('chelm'), /1674[\s\S]*Elijah of Chełm, in Poland/);
+  assert.match(body('grimm'), /names no rabbi and no city/);
+  assert.match(body('grimm'), /更無布拉格/);
+  cites('grimm', /archive\.org/);
+  // The servant of 1834 is not the guardian of 1909.
+  assert.match(body('kohn'), /oldest text we found[\s\S]*the golem defends nobody/);
+  assert.match(body('kohn'), /沒有保護任何人/);
+  cites('kohn', /projekt-gutenberg\.org/);
+  assert.match(body('rosenberg'), /Rosenberg wrote it himself[\s\S]*early printed tales never speak of it/);
+  assert.match(body('copied'), /not always two witnesses/);
+  assert.match(body('yanshi'), /we keep them apart/);
+  // The limits of the search are said.
+  assert.match(body('who-first'), /Our search was narrow[\s\S]*only in search extracts[\s\S]*modern edition/);
+  assert.match(body('who-first'), /搜尋範圍有限/);
+  assert.match(html.slice(html.indexOf('class="lede"'), html.indexOf('id="labels"')), /no sign of it from his own time[\s\S]*oldest text we found/);
+});
+
+test('golem: a living faith is respected, and the accusation is called false in both languages', () => {
+  const { html, body, cites } = lookup('golem.html');
+  assert.match(body('did-he-make-it'), /Silence is not proof[\s\S]*we do not rule on a belief/);
+  assert.match(body('did-he-make-it'), /不對信仰作出判斷/);
+  assert.match(body('rosenberg'), /a false and deadly accusation/);
+  assert.match(body('rosenberg'), /致命誣告/);
+  assert.match(body('accused'), /It was never true/);
+  assert.match(body('accused'), /從來不是事實/);
+  cites('accused', /ushmm\.org/);
+  cites('names', /jewishmuseum\.cz/);
+  assert.match(body('in-the-attic'), /do not try to climb it/);
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.doesNotMatch(main, /<(img|picture|svg|video)\b/);
+  assert.doesNotMatch(main.replace(/<p class="src">.*<\/p>/g, ''), /superstiti|debunk|ridiculous|gullible|primitive|delusion|\bmyths?\b/i);
+  assert.doesNotMatch(main, /迷信|荒謬|可笑|無知|愚昧|神話/);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
