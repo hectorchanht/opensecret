@@ -700,6 +700,47 @@ test('trolls: the condemned, the child and the farmhand are treated with respect
   assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
 });
 
+test('medusa: the curse is dated text by text, and what each text leaves out is said', () => {
+  const { html, body, cites } = lookup('medusa.html');
+  for (const id of ['who-first', 'do-gorgons-exist']) assert.equal(kindOf('medusa.html', id), 'open', id);
+  for (const id of ['marius', 'hanno', 'procles']) assert.equal(kindOf('medusa.html', id), 'claimed', id);
+  for (const id of ['homer', 'hesiod', 'pindar', 'ovid', 'apollodorus', 'pausanias', 'cunliu']) assert.equal(kindOf('medusa.html', id), 'lore', id);
+  assert.match(body('hesiod'), /no temple, no angry goddess and no change of shape/);
+  assert.match(body('hesiod'), /沒有神廟/);
+  assert.match(body('pindar'), /beautiful and snake-haired at once/);
+  assert.match(body('ovid'), /oldest text we found[\s\S]*does not call her a priestess/);
+  assert.match(body('ovid'), /沒有稱她為女祭司/);
+  cites('ovid', /thelatinlibrary\.com/);
+  // A translation that turned the assault into love is shown against the Latin.
+  assert.match(body('softened'), /vitiasse[\s\S]*deflowered her[\s\S]*attained her love[\s\S]*The Latin does not say so/);
+  cites('softened', /gutenberg\.org\/ebooks\/21765/);
+  // The priestess rests on a narrow search, and the page says so.
+  assert.match(body('priestess'), /1981[\s\S]*only as search extracts[\s\S]*Older examples may well exist/);
+  assert.match(body('priestess'), /更早的例子很可能存在/);
+  assert.match(body('h-ovid'), /He may be repeating an older tale/);
+  assert.match(body('who-first'), /Several searches of scanned books failed/);
+  cites('jar', /metmuseum\.org/);
+  assert.match(body('cunliu'), /we keep them apart/);
+  assert.match(html.slice(html.indexOf('class="lede"'), html.indexOf('id="labels"')), /No\.[\s\S]*in the texts we found/);
+});
+
+test('medusa: survivors and patients are pointed to help, and no word blames or describes', () => {
+  const { html, body, cites } = lookup('medusa.html');
+  assert.match(body('survivors'), /it was not your fault/);
+  assert.match(body('survivors'), /這不是你的錯/);
+  cites('survivors', /nhs\.uk/);
+  assert.match(body('caput'), /please see a doctor soon[\s\S]*emergency number/);
+  assert.match(body('caput'), /請盡快看醫生[\s\S]*緊急電話/);
+  cites('caput', /nhs\.uk/);
+  assert.match(body('procles'), /a person taken from home/);
+  assert.match(body('hanno'), /If they were people, this is a report of a killing/);
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.doesNotMatch(main, /<(img|picture|svg|video)\b/);
+  assert.doesNotMatch(main.replace(/<p class="src">.*<\/p>/g, ''), /seduc|ravish|superstiti|debunk|ridiculous|gullible|primitive|savage/i);
+  assert.doesNotMatch(main, /勾引|誘惑|迷信|荒謬|可笑|無知|愚昧|野蠻/);
+  assert.ok(html.indexOf('href="#real-people"') < html.indexOf('<article'), 'the note comes before the first item');
+});
+
 test('every link to a claim lands on one, within a page and between pages', () => {
   for (const file of PAGES) for (const [, path, id] of read(file).matchAll(/href="(\/[a-z]*)?#([a-z-]+)"/g)) {
     const target = !path ? file : path === '/' ? 'index.html' : path.slice(1) + '.html';
